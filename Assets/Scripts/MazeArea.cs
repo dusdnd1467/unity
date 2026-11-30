@@ -152,6 +152,9 @@ public class MazeArea : MonoBehaviour
     [Tooltip("벽(Wall) 오브젝트들을 담는 루트 컨테이너 (미지정 시 Walls 탐색)")]
     [SerializeField] private Transform wallsRoot;
 
+    [Tooltip("에피소드별 벽/상자 무작위 활성화 컴포넌트 (선택 사항)")]
+    [SerializeField] private MazeLayoutRandomizer layoutRandomizer;
+
     [Header("상호작용 객체")]
     [Tooltip("환경 내의 열쇠 아이템 목록")]
     public List<KeyItem> keys = new List<KeyItem>();
@@ -190,6 +193,12 @@ public class MazeArea : MonoBehaviour
 
     private PlayerAgent ActivePlayer => player != null && player.isActiveAndEnabled ? player : null;
     private EnemyAgent ActiveEnemy => enemy != null && enemy.isActiveAndEnabled ? enemy : null;
+
+    /// <summary>고정 벽 루트 컨테이너</summary>
+    public Transform WallsRoot => wallsRoot;
+
+    /// <summary>연결된 레이아웃 랜덤화 컴포넌트</summary>
+    public MazeLayoutRandomizer LayoutRandomizer => layoutRandomizer;
 
     /// <summary>에피소드 시작 직후 적(술래)의 초반 대기 시간(Prep Phase) 진행 여부</summary>
     public bool IsEnemyInPrepPhase => enemyPrepDuration > 0f && episodeElapsedTime < enemyPrepDuration;
@@ -258,6 +267,8 @@ public class MazeArea : MonoBehaviour
         }
 
         InitializeBoundObjects();
+        SyncWallColliders();
+        if (layoutRandomizer != null) layoutRandomizer.Initialize(this);
         WarnIfManualControlsOverlap();
     }
 
@@ -265,17 +276,53 @@ public class MazeArea : MonoBehaviour
     {
         if (boxesRoot == null) boxesRoot = transform.Find("Cubes");
         if (wallsRoot == null) wallsRoot = transform.Find("Walls");
+        if (layoutRandomizer == null) layoutRandomizer = GetComponent<MazeLayoutRandomizer>();
     }
 
     private void CollectBoxes()
     {
         boxes.Clear();
-        Transform searchRoot = boxesRoot != null ? boxesRoot : transform;
-        foreach (var box in searchRoot.GetComponentsInChildren<MovableBox>(true))
+        var seen = new HashSet<MovableBox>();
+
+        Transform primaryRoot = boxesRoot != null ? boxesRoot : transform;
+        CollectBoxesFromRoot(primaryRoot, seen);
+
+        Transform randomBoxesRoot = ResolveRandomBoxesRoot();
+        if (randomBoxesRoot != null)
         {
-            if (box == null || box.transform == transform || box.transform == boxesRoot) continue;
-            boxes.Add(box);
+            CollectBoxesFromRoot(randomBoxesRoot, seen);
         }
+    }
+
+    private void CollectBoxesFromRoot(Transform root, HashSet<MovableBox> seen)
+    {
+        if (root == null) return;
+
+        foreach (var box in root.GetComponentsInChildren<MovableBox>(true))
+        {
+            if (box == null || box.transform == transform || box.transform == root) continue;
+            if (seen.Add(box)) boxes.Add(box);
+        }
+    }
+
+    private Transform ResolveRandomWallsRoot()
+    {
+        if (layoutRandomizer != null && layoutRandomizer.randomWallsRoot != null
+            && (layoutRandomizer.randomWallsRoot == transform || layoutRandomizer.randomWallsRoot.IsChildOf(transform)))
+        {
+            return layoutRandomizer.randomWallsRoot;
+        }
+        return transform.Find("RandomWalls");
+    }
+
+    private Transform ResolveRandomBoxesRoot()
+    {
+        if (layoutRandomizer != null && layoutRandomizer.randomBoxesRoot != null
+            && (layoutRandomizer.randomBoxesRoot == transform || layoutRandomizer.randomBoxesRoot.IsChildOf(transform)))
+        {
+            return layoutRandomizer.randomBoxesRoot;
+        }
+        return transform.Find("RandomBoxes");
     }
 
     private void InitializeBoundObjects()
@@ -303,13 +350,23 @@ public class MazeArea : MonoBehaviour
     /// </summary>
     private void SyncWallColliders()
     {
-        if (wallsRoot == null) return;
-
         int wallLayer = LayerMask.NameToLayer(WallLayerName);
+        Transform randomWallsRoot = ResolveRandomWallsRoot();
 
-        foreach (Transform wall in wallsRoot)
+        SyncWallGroup(wallsRoot, wallLayer, skippedContainer: randomWallsRoot);
+        if (randomWallsRoot != null)
         {
-            if (wall == null) continue;
+            SyncWallGroup(randomWallsRoot, wallLayer, skippedContainer: null);
+        }
+    }
+
+    private static void SyncWallGroup(Transform root, int wallLayer, Transform skippedContainer)
+    {
+        if (root == null) return;
+
+        foreach (Transform wall in root)
+        {
+            if (wall == null || wall == skippedContainer) continue;
 
             if (wallLayer >= 0) wall.gameObject.layer = wallLayer;
             if (!wall.gameObject.CompareTag("Wall")) wall.gameObject.tag = "Wall";
@@ -393,6 +450,10 @@ public class MazeArea : MonoBehaviour
         for (int i = 0; i < boxes.Count; i++)
         {
             if (boxes[i] != null) boxes[i].ResetBox();
+        }
+        if (layoutRandomizer != null)
+        {
+            layoutRandomizer.ApplyForNextEpisode();
         }
         ResetKeys();
 

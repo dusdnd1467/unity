@@ -224,6 +224,7 @@ public class MovableBox : MonoBehaviour
     /// </summary>
     public void ResetBox()
     {
+        EnsureComponents();
         StopGrab(null, autoLock: false);
         CancelChannelUnlock();
 
@@ -433,7 +434,7 @@ public class MovableBox : MonoBehaviour
     /// <param name="ignore">충돌 무시 여부</param>
     private void SetIgnoreCollision(GameObject actor, bool ignore)
     {
-        if (actor == null) return;
+        if (actor == null || boxCollider == null || !boxCollider.enabled || !gameObject.activeInHierarchy) return;
 
         Collider[] actorColliders = actor.TryGetComponent<MazeAgentBase>(out var agent) && agent.Colliders != null
             ? agent.Colliders
@@ -442,7 +443,7 @@ public class MovableBox : MonoBehaviour
         for (int i = 0; i < actorColliders.Length; i++)
         {
             Collider actorCollider = actorColliders[i];
-            if (actorCollider != null)
+            if (actorCollider != null && actorCollider.enabled && actorCollider.gameObject.activeInHierarchy)
             {
                 Physics.IgnoreCollision(actorCollider, boxCollider, ignore);
             }
