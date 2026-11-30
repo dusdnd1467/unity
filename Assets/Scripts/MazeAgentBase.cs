@@ -65,6 +65,16 @@ public abstract class MazeAgentBase : Agent
     /// <summary>캐싱된 에이전트 콜라이더 배열 (물리 충돌 무시 전환 시 GC 할당 방지)</summary>
     public Collider[] Colliders => cachedColliders;
 
+    /// <summary>런타임 최초 1회 기록된 에이전트 초기 스폰 위치/회전</summary>
+    public InitialPose InitialPose
+    {
+        get
+        {
+            EnsureReferences();
+            return initialPose;
+        }
+    }
+
     /// <summary>현재 에이전트가 상자를 잡고 운반 중인지 여부</summary>
     public bool IsCarryingBox => activeBox != null && activeBox.CurrentCarrier == gameObject;
 
@@ -130,9 +140,18 @@ public abstract class MazeAgentBase : Agent
     }
 
     /// <summary>
-    /// 에피소드 리셋 시 에이전트의 위치, 물리 속도 및 상자 상호작용 상태를 초기화합니다.
+    /// 에피소드 리셋 시 에이전트의 위치, 물리 속도 및 상자 상호작용 상태를 초기 스폰 위치로 복구합니다.
     /// </summary>
-    public virtual void ResetPosition()
+    public void ResetPosition()
+    {
+        EnsureReferences();
+        ResetPosition(initialPose);
+    }
+
+    /// <summary>
+    /// 에피소드 리셋 시 지정된 스폰 위치로 에이전트의 위치, 물리 속도 및 상자 상호작용 상태를 초기화합니다.
+    /// </summary>
+    public virtual void ResetPosition(InitialPose spawnPose)
     {
         EnsureReferences();
         ReleaseActiveBox();
@@ -145,7 +164,7 @@ public abstract class MazeAgentBase : Agent
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
-        initialPose.Restore(transform, rb);
+        spawnPose.Restore(transform, rb);
     }
 
     // ───────────────────────────── 액션 실행 파이프라인 ─────────────────────────────

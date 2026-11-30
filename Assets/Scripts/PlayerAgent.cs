@@ -30,9 +30,9 @@ public class PlayerAgent : MazeAgentBase
     /// <summary>
     /// 에피소드 리셋 시 플레이어의 위치, 물리 속도 및 열쇠 소지 상태를 초기화합니다.
     /// </summary>
-    public override void ResetPosition()
+    public override void ResetPosition(InitialPose spawnPose)
     {
-        base.ResetPosition();
+        base.ResetPosition(spawnPose);
         hasKey = false;
     }
 

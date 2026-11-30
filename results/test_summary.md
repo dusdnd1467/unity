@@ -1,4 +1,4 @@
-# ML-Agents 학습 테스트 결과 정리 (`test_01` ~ `test_07`)
+# ML-Agents 학습 테스트 결과 정리 (`test_01` ~ `test_15`)
 
 ## 한눈에 보는 요약
 
@@ -11,6 +11,14 @@
 | **test_05** | 2026-11-26 22:10 | - | 설정/로그 없음 | - | - | 미실행 또는 초반 중단된 빈 폴더 |
 | **test_06** | 2026-11-27 00:27~03:05 (157.5분) | 1,000만 | `7143838` 반영(중간 보상 제거, `maxEpisodeSteps=4500`, 적 타임아웃 `0.0`), 호기심 없음 | `0.000` / `-0.500` | `899.0` | 100% 타임아웃 고정으로 학습 완전 정체 |
 | **test_07** | 2026-11-27 04:20~07:07 (166.8분) | 1,000만 | `batch=1024`, `buf=20480`, `horizon=256`, `curiosity=0.02`, `maxEpisodeSteps=9000`, 적 타임아웃 `-0.5` | **`+1.000`** / `-1.000` | `86.6` | 초반 교착 돌파 후 고정 스폰 8.5초 직진 체포로 고착 |
+| **test_08** | 2026-11-29 01:23~04:18 (174.8분) | 1,000만 | Prep 5초, 소리 7초, `curiosity=0.003`, `constant` lr/beta | `-0.500` / `0.000` | `1799.0` | 열쇠 100% 학습 성공, 호기심 파밍(Noisy-TV)으로 체포·탈출 포기 |
+| **test_09** | 2026-11-29 (257만 중단) | 257만 / 500만 | `curiosity` 제거, 시야보상(최대 +0.2), 레이 16(`obs=264`), Prep 5초 | `-0.500` / `-0.500` | `1799.0` | 32만 스텝 이후 시야 접촉 끊기며 제자리 고착 |
+| **test_10** | 2026-11-29 14:05~15:37 (92.2분) | 500만 | `batch=512`, `buf=10240`, `curiosity=0.0002`, 시야보상(+0.2/+0.2), 레이 16 | `-0.311` / `-0.353` | `1799.0` | 제자리 고착 돌파·호기심 안정, 단 상호 까꿍 균형(`-0.30`)에 안착 |
+| **test_11** | 2026-11-29 15:48~16:50 (61.5분) | 500만 | `--no-graphics` 4병렬, 적 접근(+0.2), 플레이어 노출(-0.2), `curiosity=0.0006` | **`+1.197`** / `-1.100` | `146.9` | 적 85만 돌파·421~463만 첫 공방(88초 생존), 플레이어 열쇠 0회 |
+| **test_12** | 2026-11-29 17:12~18:26 (74.2분) | 459만 / 500만 | `--no-graphics`, 대칭 스폰 반전, 매 스텝 `-0.0001`, 타임아웃 `0.0`, `curiosity=0.0006` | `-0.875` / `-0.900` | `1799.0` | 스폰 반전 후 중간 길잡이 없이 탐색 약해 타임아웃 고착 |
+| **test_13** | 2026-11-29 18:36~19:39 (62.4분) | 500만 | `--no-graphics` 4병렬, 대칭 스폰, 타임아웃 `-0.5`, `curiosity=0.0015`, `beta=0.002` | `-1.000` / **`+1.000`** | `203.5` | 중반 체포·탈출 1:1 공방 후 플레이어 20초 탈출 100% 완성 |
+| **test_14** | 2026-11-29 19:50~20:59 (69.5분) | 500만 (이어서) | `--initialize-from=test_13`, 동일 설정·4병렬 | `-0.818` / **`+0.864`** | `274.8` | 4차례 역전 공방 전개(70~137초 장기전), 적 Entropy 2.64 과다 |
+| **test_15** | 2026-11-30 01:15~03:28 (132.5분) | 1,000만 | 백지 10M, 대칭 스폰, Prep 5초, `curiosity=0.0012`, `beta=0.002(linear)` | `-0.707` / **`+0.780`** | `216.1` | 450~600만 50:50 격전·98초 장기전, 후반 `Entropy 1.92/1.25` 대폭 안정 |
 
 ---
 
@@ -74,13 +82,181 @@
   - `Episode Length`: `1799.0 -> 86.611` (`min=75.534`, 423만 스텝 이후 `80~89` 고정)
 - **분석**: 호기심 보상 덕분에 `test_06`의 무학습 교착은 돌파했으나, 스폰 위치가 고정되어 있어 적이 약 8.5초 직진 체포 루트를 외운 뒤로는 600만 스텝 가까이 동일 패턴으로 고착됨. 또한 `curiosity.strength=0.02`가 외재 보상 대비 커서 플레이어가 탈출 대신 호기심 점수 쪽에 머무르는 경향 확인.
 
+### 8. `test_08` (2026-11-29 01:23 ~ 04:18, 174.8분)
+- **변경점**: 고정 스폰 암기 차단 및 소리 활용 유도를 위해 아래 항목 수정
+  - `enemyPrepDuration=5.0f` (초반 술래 5초 대기), `soundDuration=7.0f` (상자·열쇠 소리 유지 시간 연장)
+  - `curiosity.strength=0.003` (하향)
+  - 스케줄러 변경: `learning_rate_schedule=constant` (`3.0e-4`), `beta_schedule=constant` (`3.0e-3`), `epsilon_schedule=linear`
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -0.500` (`min=-0.500`, `max=+1.000`) / `Curiosity 0.101 -> 3.161` (`max=3.689`) / `Entropy 2.112 -> 2.571`
+  - `Player`: `Extrinsic -0.500 -> 0.000` (200만 스텝부터 열쇠 100% 획득, `674/701` 로그, 탈출 `0/701`) / `Curiosity 0.094 -> 2.553` (`max=5.156`) / `Entropy 2.112 -> 1.785 -> 2.562`
+  - `Episode Length`: `1799.0` (`min=533.0`, 466만·471만 스텝에서 일시 체포 성공)
+- **분석**:
+  - 5초 대기 덕분에 플레이어가 열쇠 획득(`+0.5`)을 100% 학습하고 매 판 7초 열쇠 소리를 발생시키는 데 성공함.
+  - 그러나 1,799스텝 끝까지 버티면 누적 호기심 보상(`+2.55 ~ +3.16`)이 실제 승리 보상(`+1.0`)보다 커지는 **Noisy-TV 해킹**이 발생해, 적(471만 스텝 체포 총 `+1.423` vs 타임아웃 총 `+2.661`)과 플레이어 모두 에피소드를 끝내지 않고 무작위 움직임으로 호기심 점수만 파밍함.
+
+### 9. `test_09` (2026-11-29, 257만 스텝 중단)
+- **변경점**:
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `curiosity` 제거 (`extrinsic` 전용), `max_steps=5,000,000`
+  - [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs): 상한 있는 시야 보상 `UpdateSightRewards()` 추가 (적 시야 유지 `+0.0005f/tick` 최대 `+0.2f`, 플레이어 2초 이탈 `+0.05f` 쿨타임 5초 최대 `+0.2f`)
+  - [unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity): `m_RaysPerDirection` `8 -> 16` (`obs_0 = 264`)
+- **결과**:
+  - `Enemy`: `-0.479 -> -0.500` (`30k~320k` 구간 8개 로그에서 시야 보상 발생 `max=-0.4125`, `440k~2570k` 전부 `-0.5000`, `ValueLoss=0.0001`, `Entropy=2.127`)
+  - `Player`: `-0.478 -> -0.500` (`30k~320k` 구간 8개 로그에서 시야 이탈 보상 발생 `max=-0.3875`, `440k~2570k` 전부 `-0.5000`, `ValueLoss=0.0001`, `Entropy=2.064`)
+  - `Episode Length`: `1799.0` 고정
+- **분석**:
+  - 초반 32만 스텝까지는 시야 보상·이탈 보상이 정상 동작했으나, `curiosity`가 완전히 꺼져 있어 이후 에이전트들이 시야 밖 구석으로 치우치자 보상 분산이 0(`-0.5000` 상수)이 되며 제자리 떨림으로 고착됨.
+  - `buffer_size=20480`으로 인해 257만 스텝 동안 업데이트 횟수(118회)가 적었던 점도 초반 탐색 유지에 불리하게 작용함.
+
+### 10. `test_10` (2026-11-29 14:05 ~ 15:37, 92.2분)
+- **변경점**:
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `batch_size` `1024 -> 512`, `buffer_size` `20480 -> 10240`, `curiosity.strength=0.0002` 재도입
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -0.311` (`min=-0.500`, `max=-0.300`) / `Curiosity 0.026 -> 0.025` / `Entropy 2.112 -> 1.920` (`min=1.769`)
+  - `Player`: `Extrinsic -0.500 -> -0.353` (`min=-0.500`, `max=-0.288`) / `Curiosity 0.021 -> 0.012` / `Entropy 2.112 -> 1.854` (`min=1.733`)
+  - `Episode Length`: `1799.0` 고정 (체포·탈출 0회)
+- **분석**:
+  - 호기심 파밍은 완전히 차단되고 엔트로피도 정상 하향 수렴했으나, **248만 스텝부터 양쪽이 정확히 `-0.300`에 동시 안착**함.
+  - 적은 멀리서 시야 8초만 유지하면 상한 `+0.20`을 얻고, 플레이어도 적 근처에서 보였다 숨기를 4번 반복하면 상한 `+0.20`을 얻어 **체포·열쇠·탈출 없이 서로 `+0.20`만 챙기는 '상호 까꿍 균형'**에 머무름.
+  - 또한 `curiosity=0.0002`는 정상 엔트로피(`1.8`)에서 `0.002~0.012`로 너무 약해 미로 깊숙한 열쇠 탐색을 충분히 밀어주지 못함.
+
+### 11. `test_11` (2026-11-29 15:48 ~ 16:50, 61.5분)
+- **변경점**:
+  - [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs): 적 최단 거리 접근 보상(`+0.2` 상한) + 플레이어 시야 노출 페널티(`-0.2` 상한)
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `curiosity.strength=0.0006`
+  - 실행 방식: Windows 빌드(`build/My project (1).exe`) + `--num-envs=4 --no-graphics` (64환경 병렬, 시간 33% 단축)
+- **결과**:
+  - `Enemy`: `Extrinsic -0.463 -> +1.197` (`max=+1.200`, `408/437` 로그 체포 성공) / `Curiosity 0.109 -> 0.002` / `Entropy 2.112 -> 1.466`
+  - `Player`: `Extrinsic -0.519 -> -1.100` (열쇠·탈출 0회, `410/437` 피체포) / `Curiosity 0.095 -> 0.002` / `Entropy 2.112 -> 1.846`
+  - `Episode Length`: `1799.0 -> 146.9` (`min=139.8`)
+- **분석**:
+  - 적이 85만 스텝 만에 체포를 돌파했고, **421만~463만 스텝 구간에서 플레이어가 회피 경로를 찾아 에피소드 길이가 `786~888`스텝(약 88초)까지 늘어나는 첫 공방**이 나타남.
+  - 다만 고정 스폰과 비대칭 접근 보상 영향으로 적이 스폰 경로를 먼저 학습했고, 플레이어는 초반에 가만히 있다가 적 레이캐스트에 반응해 도망치기만 할 뿐 열쇠·탈출을 한 번도 경험하지 못함.
+
+### 12. `test_12` (2026-11-29 17:12 ~ 18:26, 74.2분, 459만 스텝 중단)
+- **변경점**:
+  - [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs), [MazeAgentBase.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeAgentBase.cs): 대칭 스폰 반전(`randomizeSymmetricSpawn = true`) 추가, 접근/시야 보상 제거, 매 스텝 `-0.0001f` 감점 + 타임아웃 추가 보상 `0.0f`
+  - 실행 방식: `build/My project (1).exe --no-graphics` (1프로세스 16환경)
+- **결과**:
+  - `Enemy`: `Extrinsic -0.875 -> -0.875` (`max=+0.717`, 79만·83만 스텝 체포 2회) / `Curiosity 0.100 -> 0.050` (`max=0.220`) / `Entropy 2.112 -> 1.685`
+  - `Player`: `Extrinsic -0.900 -> -0.900` (`min=-1.618`, `max=-0.400`, 열쇠 극소수·탈출 0회) / `Curiosity 0.075 -> 0.080` (`max=0.301`) / `Entropy 2.111 -> 1.926`
+  - `Episode Length`: `1799.0` (`min=616.0`)
+- **분석**:
+  - 스폰 반전으로 고정 루트 암기가 차단된 상태에서 중간 접근 보상까지 빠지자, `curiosity=0.0006`만으로는 미로 탐색 강도가 부족해 초반 2회 체포 이후 거의 전 판 타임아웃으로 종료됨.
+
+### 13. `test_13` (2026-11-29 18:36 ~ 19:39, 62.4분)
+- **변경점**:
+  - [MazeAgentBase.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeAgentBase.cs): `DefaultTimeStepPenalty` 제거 (매 스텝 감점 0)
+  - [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs): 타임아웃 페널티 `Player -0.5f / Enemy -0.5f` 복구
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `curiosity.strength=0.0015`, `beta=0.002`
+  - 실행 방식: `build/My project (1).exe --num-envs=4 --no-graphics` (64환경 병렬)
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -1.000` (`min=-1.000`, `max=+1.000`, 체포 `94/355` 로그, 탈출 허용 `97/355` 로그) / `Curiosity 0.204 -> 0.043` (`max=1.020`) / `Entropy 2.112 -> 2.449`
+  - `Player`: `Extrinsic -0.500 -> +1.000` (`339/355` 열쇠·탈출, `114/355` 탈출 성공) / `Curiosity 0.238 -> 0.045` (`max=0.734`) / `Entropy 2.112 -> 2.023`
+  - `Episode Length`: `1799.0 -> 203.5` (약 20.3초)
+- **분석**:
+  - **11만~225만**: 호기심 탐색(Noisy-TV 없음)으로 양쪽 대칭 스폰에서 플레이어가 열쇠 획득을 학습함.
+  - **233만~384만**: 체포와 탈출이 거의 1:1로 맞붙는 본격적인 공방 전개.
+  - **401만~500만**: 플레이어가 약 20.3초 만에 양쪽 스폰에서 열쇠→탈출을 100% 완성. 적이 20초 고속 탈출(매 판 열쇠 소리 100% 발생)에 본격 대응하기 직전에 500만 스텝이 종료됨.
+
+### 14. `test_14` (2026-11-29 19:50 ~ 20:59, 69.5분)
+- **변경점**: 코드·빌드·설정 변경 없이 `--initialize-from=test_13`으로 500만 스텝 추가 학습 (`build/My project (1).exe --num-envs=4 --no-graphics`)
+- **결과**:
+  - `Enemy`: `Extrinsic -1.000 -> -0.818` (`max=+0.294` @483만, `ext > 0` 순승리 8구간 / `ext > -0.5` `107/499`) / `Curiosity 0.004 -> 0.070` (`max=0.689`) / **`Entropy 2.503 -> 2.642`** (`max=2.723`)
+  - `Player`: `Extrinsic +1.000 -> +0.864` (`ext > 0.5` `310/499`, `ext < 0` `0/499`) / `Curiosity 0.004 -> 0.041` (`max=0.274`) / `Entropy 1.997 -> 2.132`
+  - `Episode Length`: `166.8 -> 274.8` (중반 242만~386만 구간 `678~1376` 장기 공방전 전개)
+- **분석**:
+  - 94~121만(1차 반격), 169~208만(2차), 242~398만(3차 70~137초 장기전), 458~500만(4차, 적 `+0.294` 최고점)까지 **4차례 역전 공방**이 이어지며 지금까지 중 가장 역동적인 결과를 보임.
+  - 다만 플레이어 우세(약 7:3~8:2)가 유지되었고, 패배 구간에서 `Enemy`의 `Entropy`가 `2.64~2.72`까지 치솟아 추격 정밀도가 떨어지는 점이 과제로 남음.
+
+### 15. `test_15` (2026-11-30 01:15 ~ 03:28, 132.5분)
+- **변경점**: 백지 1,000만 스텝 단일 실행 (`build/My project (1).exe --num-envs=4 --no-graphics`), `enemyPrepDuration=5.0`, `curiosity.strength=0.0012` (Enemy/Player 동일), `beta=2.0e-3 (linear)`, `lr=3.0e-4 (constant)`, `epsilon=0.2 (linear)`
+  - (참고: 앞선 1차 `~476만` Noisy-TV 및 2차 `~247만` `-0.5` 교착 시도는 폐기 후 `--force` 재실행)
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -0.707` (`min=-1.000`, `max=+1.000`, `mean=-0.584`, `ext > 0` 76/751, 체포 구간 `185/751`) / `Curiosity 0.214 -> 0.012` (`max=0.445`) / **`Entropy 2.112 -> 1.922`** (`max=2.389`)
+  - `Player`: `Extrinsic -0.500 -> +0.780` (`min=-1.000`, `max=+1.000`, `mean=+0.442`, `ext > 0.5` 326/751, 열쇠·탈출 `726/751`) / `Curiosity 0.170 -> 0.014` (`max=0.357`) / **`Entropy 2.112 -> 1.250`** (`min=1.249`)
+  - `Episode Length`: `1799.0 -> 216.1` (`min=153.3` @507만, `mean=729.2`)
+- **분석**:
+  - **0~350만**: 플레이어 열쇠 획득·소리 기반 안정화 (Noisy-TV 없음).
+  - **350만~450만**: 376만 첫 탈출(`+1.0`) 후 교전 개시.
+  - **450만~600만**: **150만 스텝 연속 50:50 격전** (`Len 193~218`, `E -0.05~+0.01`, `P +0.24~+0.27`, 490만 58.1% / 580만 58.8% 체포 — 열쇠 획득 후 체포와 탈출이 반반으로 맞붙음).
+  - **600만~750만**: `Len 925~980` (68~98초) 장기 회피전 후 플레이어 돌파.
+  - **750만~1000만**: 플레이어 20~23초 고속 탈출 숙달, 적은 822~861만 1차 반격 및 982~1000만 막판 반격(`991만 -0.641`, 최종 `-0.707`, 체포율 약 15%). `beta_schedule: linear` 덕분에 `test_14`의 후반 엔트로피 폭주(`2.64/2.13`)를 `1.92/1.25`로 대폭 개선.
+
 ---
 
-## 다음 테스트(`test_08` 예정) 현재 반영된 설정
+## 현재 보상 및 환경 체계 (`test_15` 기준)
 
-소리 정보를 실제로 활용하게 만들기 위해 아래 수정 사항을 반영한 상태입니다.
+### 1. 외재적 보상 (`extrinsic`, `strength=1.0`, `gamma=0.99`)
+| 이벤트 | 조건 / 호출 위치 | `Enemy` 보상 | `Player` 보상 | 비고 |
+| :--- | :--- | :---: | :---: | :--- |
+| **열쇠 획득** | [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs#L55) (`OnKeyCollected`) | `0` | **`+0.5`** | 획득 시 7초간 플레이어 소리 발생 |
+| **탈출 성공** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L491) (`OnPlayerEscaped`) | **`-1.0`** | **`+0.5`** | 열쇠 포함 플레이어 총 **`+1.0`** |
+| **플레이어 체포** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L496) (`EndEpisodeByCatch`) | **`+1.0`** | **`-1.0`** | 즉시 에피소드 종료 |
+| **제한 시간 초과** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L501) (`OnEpisodeTimeout`, `9000`스텝) | **`-0.5`** | **`-0.5`** | 플레이어가 열쇠를 얻었으면 총합 `0.0` |
+| **중간 보상 / 시간 감점** | - | `0` | `0` | 매 스텝 감점·시야·접근 보상 모두 없음 |
 
-- **소리 지속시간 연장**: `MazeArea.soundDuration` `3.0f -> 7.0f` ([MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L167), [unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity) 16개 Area 동기화)
-- **호기심 보상 강도 하향**: `curiosity.strength` `0.02 -> 0.003` ([tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml))
-- **소리 발생 조건 유지**: 상자 조작([MovableBox.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MovableBox.cs)) 및 열쇠 획득([MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L438)) 시에만 소리 발생
-- **기타 유지**: `maxEpisodeSteps=9000`, `EnemyTimeoutReward=-0.5`, `batch=1024`, `buffer=20480`, `horizon=256`, `extrinsic.gamma=0.99`
+### 2. 내재적 보상 (`curiosity`, ICM) — [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)
+- **`Enemy`**: `strength = 0.0012` (`gamma = 0.99`, `hidden = 128 × 2`, `lr = 3.0e-4`) — 초반 교착 돌파와 후반 흔들림 억제 균형
+- **`Player`**: `strength = 0.0012` (`gamma = 0.99`, `hidden = 128 × 2`, `lr = 3.0e-4`) — Noisy-TV 수익 역전 방지 및 열쇠·탈출 탐색 균형
+
+### 3. 핵심 환경 & 학습 설정
+- **초반 술래 대기**: `enemyPrepDuration = 5.0초` (대기 중 적 이동·상자 조작 불가)
+- **스폰**: `randomizeSymmetricSpawn = true` (매 판 50% 확률로 `Player`↔`Enemy` 초기 위치 반전)
+- **소리**: `soundDuration = 7.0초` (열쇠 획득·상자 조작 시에만 발생)
+- **센서/관측**: `m_RaysPerDirection = 16` (`33`개 레이, `obs_0 = 264`), 벡터 관측 `Enemy 5차원 / Player 6차원`, LSTM `memory_size = 256`
+- **학습 파라미터**: `max_steps = 10,000,000`, `batch_size = 512`, `buffer_size = 10,240`, `time_horizon = 256`, `lr = 3.0e-4 (constant)`, `beta = 2.0e-3 (linear)`, `epsilon = 0.2 (linear)`
+
+---
+
+## 다음 테스트(`test_16` 검토 방향)
+
+- **1차 검증**: Unity 에디터에서 [Enemy.onnx](file:///c:/Users/qwer/Documents/unity/results/test_15/Enemy.onnx), [Player.onnx](file:///c:/Users/qwer/Documents/unity/results/test_15/Player.onnx) 실제 움직임 확인 (`beta_schedule: linear`로 후반 흔들림 감소 여부 점검)
+- **추가 균형 조정 필요 시**: `--initialize-from=test_15` 이어받기 또는 실제 `enemyPrepDuration = 3~4초` 적용([unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity) 16개 `MazeArea` 저장 확인 후 빌드) 검토
+
+---
+
+## 주요 수정 내역 (`test_06` 이후 ~ 현재)
+
+### 1단계 (`test_06` -> `test_07` 준비)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `EnemyTimeoutReward` `0.0f -> -0.5f`, `maxEpisodeSteps` `4500 -> 9000`
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs)**: 주석의 타임아웃 보상 표기 동기화
+- **[unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity)**: 씬 직렬화 `maxEpisodeSteps` `4500 -> 9000`
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `batch_size` `512 -> 1024`, `buffer_size` `4096 -> 20480`, `time_horizon` `128 -> 256`, `curiosity` 추가 (`strength: 0.02`, `gamma: 0.99`, `hidden_units: 128`, `num_layers: 2`)
+
+### 2단계 (`test_07` -> `test_08` 준비, 커밋 `df8e7c6` 반영)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `soundDuration` `3.0f -> 7.0f`, 초반 술래 대기 시간 `enemyPrepDuration = 5.0f` / `episodeElapsedTime` / `IsEnemyInPrepPhase` 추가
+- **[MazeAgentBase.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeAgentBase.cs)**: `CanAct` 가드 및 `StopMovement()` 추가 (대기 중 이동·상자 조작 차단), `IsTargetInSight()`에 상자(`MovableBox`) 시야 차폐 검사 추가
+- **[MovableBox.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MovableBox.cs)**: `BlocksLineOfSight(Ray, float)` 추가
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs)**: `CanAct` 오버라이드 (`!area.IsEnemyInPrepPhase`)
+- **[unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity)**: `soundDuration: 3 -> 7` 반영
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `curiosity.strength` `0.02 -> 0.003`, `beta` `5.0e-3 -> 3.0e-3`, `learning_rate_schedule: constant`, `beta_schedule: constant`, `epsilon_schedule: linear`
+
+### 3단계 (`test_08` -> `test_09` 준비)
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `curiosity` 제거 (`extrinsic` 전용), `max_steps` `10,000,000 -> 5,000,000` (`threaded: true`는 CUDA 워커 스레드 장치 불일치 버그로 비활성화)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: 상한 있는 시야 보상 `UpdateSightRewards()` 추가 (적: 시야 유지 `+0.0005f/tick`, 상한 `+0.2f` / 플레이어: 적 시야 포착 후 `2.0초` 이탈 시 `+0.05f`, 쿨타임 `5.0초`, 상한 `+0.2f`, Prep 중 비활성, 에피소드 리셋 시 초기화)
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs), [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs)**: 시야 보상 반영 주석 업데이트
+- **[unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity)**: `m_RaysPerDirection` `8 -> 16` (총 33개 레이, `obs_0 = 264`, 현재 씬 1개 `MazeArea` 기준 2개 센서 반영 — 기존 `136` 입력 `.onnx` 모델과 비호환)
+
+### 4단계 (`test_09` -> `test_10` 준비)
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `batch_size` `1024 -> 512`, `buffer_size` `20480 -> 10240`, 초저강도 `curiosity` 재도입 (`strength: 0.0002`, `gamma: 0.99`, `hidden_units: 128`, `num_layers: 2`, `learning_rate: 3.0e-4`)
+
+### 5단계 (`test_10` -> `test_11` 준비)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: 기존 시야 유지/이탈 보상(`UpdateSightRewards`)을 `UpdateChaseRewards()`로 교체 (적: 최단 거리 갱신 시 `0.005f/m` 최대 `+0.2f` / 플레이어: 적 시야 노출 시 `-0.0005f/tick` 최대 `-0.2f`)
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs), [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs)**: 변경된 보상 규칙 주석 동기화
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `curiosity.strength` `0.0002 -> 0.0006` 상향
+
+### 6단계 (`test_11` -> `test_12` 준비)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `randomizeSymmetricSpawn = true` 추가 (50% 확률로 `Player`↔`Enemy` 스폰 위치 반전), `UpdateChaseRewards()` 제거, `PlayerTimeoutPenalty = 0.0f` / `EnemyTimeoutReward = 0.0f`로 변경
+- **[MazeAgentBase.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeAgentBase.cs)**: `DefaultTimeStepPenalty = -0.0001f` 적용(`OnActionReceived` 내 매 스텝 감점, 9,000스텝 누적 `-0.90`), `InitialPose` 프로퍼티 및 `ResetPosition(InitialPose)` 오버로드 추가
+- **[PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs), [EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs)**: `ResetPosition(InitialPose)` 시그니처 동기화 및 보상 규칙 주석 업데이트
+
+### 7단계 (`test_12` -> `test_13`/`test_14` 반영)
+- **[MazeAgentBase.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeAgentBase.cs)**: `DefaultTimeStepPenalty` 제거 (매 스텝 시간 감점 비활성화)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `PlayerTimeoutPenalty = -0.5f`, `EnemyTimeoutReward = -0.5f` 복구
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs), [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs)**: 타임아웃 페널티 반영 주석 동기화
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `curiosity.strength` `0.0006 -> 0.0015` 상향, `beta` `3.0e-3 -> 2.0e-3` 하향
+
+### 8단계 (`test_14` -> `test_15` 반영, 현재 워킹 트리)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `enemyPrepDuration = 5.0f` 동기화 ([unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity) 16개 `MazeArea`와 21:36 빌드 모두 `5` 유지 상태였음)
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `max_steps` `5,000,000 -> 10,000,000`, `Enemy/Player curiosity.strength` `0.0015 -> 0.0012`, `beta_schedule` `constant -> linear` (`learning_rate_schedule: constant`, `epsilon_schedule: linear` 유지)

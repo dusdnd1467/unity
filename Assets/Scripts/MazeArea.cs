@@ -173,6 +173,10 @@ public class MazeArea : MonoBehaviour
     [Tooltip("에피소드 시작 후 적(술래)이 스폰 위치에서 대기하는 준비 시간 (초, 0 이하이면 비활성화)")]
     public float enemyPrepDuration = 5.0f;
 
+    [Header("스폰 설정")]
+    [Tooltip("에피소드 시작 시 50% 확률로 플레이어와 적의 초기 스폰 위치를 서로 맞바꿉니다")]
+    public bool randomizeSymmetricSpawn = true;
+
     // 플레이어 / 적 소리 이벤트 (상대방이 감지)
     private SoundEvent playerSound;
     private SoundEvent enemySound;
@@ -392,8 +396,20 @@ public class MazeArea : MonoBehaviour
         }
         ResetKeys();
 
-        if (player != null) player.ResetPosition();
-        if (enemy != null) enemy.ResetPosition();
+        if (player != null && enemy != null)
+        {
+            InitialPose playerPose = player.InitialPose;
+            InitialPose enemyPose = enemy.InitialPose;
+            bool swapSpawn = randomizeSymmetricSpawn && Random.value < 0.5f;
+
+            player.ResetPosition(swapSpawn ? enemyPose : playerPose);
+            enemy.ResetPosition(swapSpawn ? playerPose : enemyPose);
+        }
+        else
+        {
+            if (player != null) player.ResetPosition();
+            if (enemy != null) enemy.ResetPosition();
+        }
     }
 
     /// <summary>
