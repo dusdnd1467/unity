@@ -37,7 +37,7 @@ public class MovableBox : MonoBehaviour
     public float interactionDistance = 2.5f;
 
     [Tooltip("에피소드 시작 시 기본 고정 여부")]
-    public bool startLocked = false;
+    public bool startLocked = true;
 
     [Header("쿨타임 설정")]
     [Tooltip("상자가 잠긴 직후 잠금 해제를 시도할 수 있을 때까지의 쿨타임 (초)")]
@@ -91,6 +91,7 @@ public class MovableBox : MonoBehaviour
     private float unlockSoundTimer;
     private float unlockAvailableTime;
     private float lastVisualUnlockNormalized = -1f;
+    private bool editorVisualApplied;
 
     /// <summary>
     /// 컴포넌트 초기화 및 물리/콜라이더 설정을 구성합니다.
@@ -98,6 +99,16 @@ public class MovableBox : MonoBehaviour
     private void Awake()
     {
         EnsureComponents();
+    }
+
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            editorVisualApplied = false;
+            UpdateVisualState();
+            editorVisualApplied = true;
+        }
     }
 
     /// <summary>
@@ -477,14 +488,15 @@ public class MovableBox : MonoBehaviour
     /// <returns>적용할 기본 색상</returns>
     private Color GetCurrentColor()
     {
-        if (isLocked)
+        bool lockedVisual = Application.isPlaying ? isLocked : startLocked;
+        if (lockedVisual)
         {
-            return (currentUnlocker != null && unlockProgress > 0f)
+            return (Application.isPlaying && currentUnlocker != null && unlockProgress > 0f)
                 ? Color.Lerp(lockedColor, unlockingColor, UnlockNormalized)
                 : lockedColor;
         }
 
-        return currentCarrier != null ? grabbedColor : unlockedColor;
+        return (Application.isPlaying && currentCarrier != null) ? grabbedColor : unlockedColor;
     }
 
     /// <summary>
@@ -514,8 +526,11 @@ public class MovableBox : MonoBehaviour
 
         if (propBlock == null) propBlock = new MaterialPropertyBlock();
 
+        bool lockedVisual = Application.isPlaying ? isLocked : startLocked;
         Color targetColor = GetCurrentColor();
-        Color emissionColor = (isLocked || currentCarrier != null) ? targetColor * 0.45f : Color.black;
+        Color emissionColor = Application.isPlaying && (lockedVisual || currentCarrier != null)
+            ? targetColor * 0.45f
+            : Color.black;
 
         for (int i = 0; i < visualRenderers.Length; i++)
         {
@@ -533,6 +548,12 @@ public class MovableBox : MonoBehaviour
     /// </summary>
     private void OnDrawGizmos()
     {
+        if (!Application.isPlaying && !editorVisualApplied)
+        {
+            UpdateVisualState();
+            editorVisualApplied = true;
+        }
+
         if (isLocked)
         {
             Gizmos.color = currentUnlocker != null ? unlockingColor : lockedColor;

@@ -178,7 +178,7 @@ public class MazeArea : MonoBehaviour
 
     [Header("스폰 설정")]
     [Tooltip("에피소드 시작 시 50% 확률로 플레이어와 적의 초기 스폰 위치를 서로 맞바꿉니다")]
-    public bool randomizeSymmetricSpawn = true;
+    public bool randomizeSymmetricSpawn = false;
 
     // 플레이어 / 적 소리 이벤트 (상대방이 감지)
     private SoundEvent playerSound;

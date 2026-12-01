@@ -45,7 +45,7 @@ public class MazeLayoutRandomizer : MonoBehaviour
     public float wallActiveRatioMax = 0.7f;
 
     [Tooltip("원점 기준 180도 점대칭 위치에 있는 벽 2개를 자동으로 묶어 함께 토글합니다")]
-    public bool enforceWallSymmetry = true;
+    public bool enforceWallSymmetry = false;
 
     [Header("상자 랜덤 설정")]
     [Tooltip("후보 상자의 무작위 활성화/비활성화 적용 여부")]
@@ -60,7 +60,7 @@ public class MazeLayoutRandomizer : MonoBehaviour
     public float boxActiveRatioMax = 0.7f;
 
     [Tooltip("원점 기준 180도 점대칭 위치에 있는 상자 2개를 자동으로 묶어 함께 토글합니다")]
-    public bool enforceBoxSymmetry = true;
+    public bool enforceBoxSymmetry = false;
 
     [Tooltip("활성화된 벽과 물리적으로 겹치는 후보 상자는 자동으로 비활성화합니다")]
     public bool disableBoxesOverlappingWalls = true;

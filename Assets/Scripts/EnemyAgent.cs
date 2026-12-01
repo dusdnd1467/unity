@@ -16,6 +16,7 @@ public class EnemyAgent : MazeAgentBase
 
     private void Reset()
     {
+        moveSpeed = 6.5f;
         useWasd = true;
         useArrows = false;
     }

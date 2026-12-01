@@ -1,4 +1,4 @@
-# ML-Agents 학습 테스트 결과 정리 (`test_01` ~ `test_15`)
+# ML-Agents 학습 테스트 결과 정리 (`test_01` ~ `test_17`)
 
 ## 한눈에 보는 요약
 
@@ -19,6 +19,8 @@
 | **test_13** | 2026-11-29 18:36~19:39 (62.4분) | 500만 | `--no-graphics` 4병렬, 대칭 스폰, 타임아웃 `-0.5`, `curiosity=0.0015`, `beta=0.002` | `-1.000` / **`+1.000`** | `203.5` | 중반 체포·탈출 1:1 공방 후 플레이어 20초 탈출 100% 완성 |
 | **test_14** | 2026-11-29 19:50~20:59 (69.5분) | 500만 (이어서) | `--initialize-from=test_13`, 동일 설정·4병렬 | `-0.818` / **`+0.864`** | `274.8` | 4차례 역전 공방 전개(70~137초 장기전), 적 Entropy 2.64 과다 |
 | **test_15** | 2026-11-30 01:15~03:28 (132.5분) | 1,000만 | 백지 10M, 대칭 스폰, Prep 5초, `curiosity=0.0012`, `beta=0.002(linear)` | `-0.707` / **`+0.780`** | `216.1` | 450~600만 50:50 격전·98초 장기전, 후반 `Entropy 1.92/1.25` 대폭 안정 |
+| **test_16** | 2026-12-01 19:57~21:57 (120.5분) | 1,000만 | 랜덤 벽(7)·상자(4, 대칭 해제), 고정 스폰, `SphereCast=0.4`, 4병렬 | **`-0.077`** / **`+0.244`** | `354.7` (후반 평균 `281.4`) | 650~1,000만 350만 스텝 연속 49:51 초박빙 격전(역대 최고 균형) |
+| **test_17** | 2026-12-01 23:13~01:15 (121.5분) | 1,000만 | 좌우대칭 새 맵(랜덤 벽12·상자4), 상자 잠금 시작, 적 속도 `6.5` | `-0.843` / **`+0.882`** | `185.1` (후반 평균 `197.6`) | 초반 550만 잠긴 상자 정체 후 플레이어 해제·탈출 99% 완성, 990만 적 첫 반격 |
 
 ---
 
@@ -183,17 +185,51 @@
   - **600만~750만**: `Len 925~980` (68~98초) 장기 회피전 후 플레이어 돌파.
   - **750만~1000만**: 플레이어 20~23초 고속 탈출 숙달, 적은 822~861만 1차 반격 및 982~1000만 막판 반격(`991만 -0.641`, 최종 `-0.707`, 체포율 약 15%). `beta_schedule: linear` 덕분에 `test_14`의 후반 엔트로피 폭주(`2.64/2.13`)를 `1.92/1.25`로 대폭 개선.
 
+### 16. `test_16` (2026-12-01 19:57 ~ 21:57, 120.5분)
+- **변경점**:
+  - [MazeLayoutRandomizer.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeLayoutRandomizer.cs) 도입: 매 에피소드 `RandomWalls` 7개(활성 비율 30~70%)·`RandomBoxes` 4개(활성 비율 30~70%) 개별 무작위 토글(`enforceWallSymmetry=false`, `enforceBoxSymmetry=false`), 2D 격자 BFS 연결성 검증(128/128 조합 통과)
+  - [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs): `randomizeSymmetricSpawn = false` (고정 스폰 복구), `enemyPrepDuration = 5.0초`, `soundDuration = 7.0초` 유지
+  - [unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity): `m_SphereCastRadius` `0.25 -> 0.4`, 16개 `MazeArea` 복제 + `build/My project (1).exe --num-envs=4 --no-graphics` (64환경 병렬)
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `Enemy`/`Player` 모두 `max_steps = 10,000,000` 통일, `curiosity.strength = 0.0012`, `beta = 2.0e-3 (linear)`, `lr = 3.0e-4 (constant)`, `epsilon = 0.2 (linear)`
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -0.077` (`min=-0.520` @723만, `max=+1.000` @124만, `mean=+0.070`, `ext > 0` `369/791`, 최종 100만 평균 `-0.025`) / `Curiosity 0.168 -> 0.062` (`max=1.051` @272만) / **`Entropy 2.112 -> 1.496`** (`min=1.481` @994만)
+  - `Player`: `Extrinsic -0.500 -> +0.244` (`min=-1.000` @124만, `max=+0.640` @723만, `mean=-0.210`, `ext > 0` `362/791`, 최종 100만 평균 `+0.236`) / `Curiosity 0.139 -> 0.021` (`max=0.687` @92만) / **`Entropy 2.112 -> 2.005`** (`max=2.503` @431만)
+  - `Episode Length`: `1799.0 -> 354.7` (`min=170.4` @942만, `mean=783.2`, 최종 100만 평균 `281.4`, 최종 50만 평균 `255.2`)
+  - **런타임 안정성**: 4개 워커 로그 합계 탈출 성공 `5,482회`, `MazeLayoutRandomizer` 폴백 경고 `0회`, 예외/에러 `0회`
+- **분석**:
+  - **0~300만**: 랜덤 벽/상자 환경 적응 및 탐색 진행 (`124만` 첫 체포, `137만` 첫 열쇠 신호, Noisy-TV 없음).
+  - **300만~550만**: 적 선공 돌파. `500~560만` 구간 `Enemy +0.91 ~ +0.975`, `Len ~300`으로 적이 약 95% 체포 우세를 점함.
+  - **550만~650만**: 플레이어 반격 시작. `550~580만` 구간에서 열쇠 선획득(`E+P` `+0.08 -> +0.42`)을 익힌 뒤, `580~620만` 장기 회피전(`Len 894~1357`)을 거쳐 `608만` 첫 `P > 0`, `640만` 안정적 탈출 루트 완성.
+  - **650만~1,000만 (350만 스텝 연속 초박빙 균형)**: 해당 350만 스텝 평균 `E -0.076 / P +0.264 / Len 334.9`(추산 체포 46.2% vs 탈출 53.8%), 특히 **최종 100만 스텝(900만~1,000만) 평균 `E -0.025 / P +0.236 / Len 281.4`**로 **체포 약 48.7% vs 탈출 약 51.3%**의 완벽한 50:50 격전을 유지함. `E+P ≈ +0.211`에서 열쇠 획득 후 체포 비중이 약 42.2%로 추산되어 전체 에피소드의 **93% 이상에서 열쇠 획득 후 탈출·추격 승부**가 벌어짐.
+  - **핵심 요인**: 랜덤 벽/상자가 플레이어의 20초 고정 루트 암기를 차단한 반면, 고정 스폰 + `SphereCastRadius=0.4` + `beta linear` 조합으로 적의 추격 정밀도(`Entropy 1.496`)가 크게 상승해 `test_15`의 일방적 플레이어 우세(85:15)를 완전 균형(49:51)으로 해소함.
+
+### 17. `test_17` (2026-12-01 23:13 ~ 01:15, 121.5분)
+- **변경점**:
+  - [unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity): 좌우대칭 루프형 새 맵 적용(`RandomWalls` 12개, `RandomBoxes` 4개, `Keys` 좌/우 중앙 등거리 `5.0초/4.9초`, `Doors` 좌상/우상단 대칭), 16개 `MazeArea` 복제 + `build/My project (1).exe --num-envs=4 --no-graphics` (64환경 병렬)
+  - [MovableBox.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MovableBox.cs): `startLocked = true` (8개 상자 전체 잠금 시작, 고정 상자 4개가 좌/우 외곽 통로 차단), 랜덤 벽([RandomWall_Material.mat](file:///c:/Users/qwer/Documents/unity/Assets/RandomWall_Material.mat) 주황)·랜덤 상자(보라/청록) 시각 구분
+  - [EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs): `Enemy` 이동 속도 `6.0 -> 6.5` (`Player` `6.0` 유지)
+  - [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml): `test_16`과 동일 (`max_steps = 10,000,000`, `curiosity = 0.0012`, `beta = 2.0e-3 linear`, `lr = 3.0e-4 constant`, `epsilon = 0.2 linear`)
+- **결과**:
+  - `Enemy`: `Extrinsic -0.500 -> -0.843` (`min=-1.000` @344만, `max=+1.000` @225만, `mean=-0.649`, 최종 100만 평균 `-0.986`, 997만 `-0.720` 반격) / `Curiosity 0.127 -> 0.027` (`max=0.901` @351만) / **`Entropy 2.112 -> 2.387`** (`max=2.533` @812만)
+  - `Player`: `Extrinsic -0.500 -> +0.882` (`min=-1.000` @225만, `max=+1.000` @344만, `mean=+0.080`, 최종 100만 평균 `+0.985`, 850~950만 `+0.985~+0.991`) / `Curiosity 0.121 -> 0.021` (`max=2.676` @225만) / **`Entropy 2.112 -> 2.102`** (`max=2.886` @709만)
+  - `Episode Length`: `1799.0 -> 185.1` (`min=184.9` @983만, `mean=1240.4`, 최종 100만 평균 `197.6`)
+  - **런타임 안정성**: 4개 워커 로그 합계 탈출 성공 `9,533회`, `MazeLayoutRandomizer` 폴백 경고 `0회`, 예외/에러 `0회`
+- **분석**:
+  - **0~550만**: 잠긴 상자 4개 + 중앙 랜덤 벽 조합(51.5% 봉쇄 구조) 돌파 전까지 `Len 1715~1799` 타임아웃 장기 정체 (`225만` 첫 체포, `296만` 첫 열쇠 신호).
+  - **600~850만**: 열쇠(`+0.5`) 보상이 있는 플레이어가 먼저 돌파해 **잠긴 상자 3초 해제 → 치우기 → 열쇠 → 탈출**을 완성(`850~950만` 탈출률 `~99%`, `Len 185~203`).
+  - **950~1,000만**: 패배 구간에서 적 `Entropy`가 `2.51`까지 퍼졌으나, 종료 직전 `990~1,000만`에서 `-1.000 -> -0.720 -> -0.843`(`E+P = +0.039`, `Entropy 2.387`)로 첫 반격이 시작됨.
+
 ---
 
-## 현재 보상 및 환경 체계 (`test_15` 기준)
+## 현재 보상 및 환경 체계 (`test_17` 기준)
 
 ### 1. 외재적 보상 (`extrinsic`, `strength=1.0`, `gamma=0.99`)
 | 이벤트 | 조건 / 호출 위치 | `Enemy` 보상 | `Player` 보상 | 비고 |
 | :--- | :--- | :---: | :---: | :--- |
 | **열쇠 획득** | [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs#L55) (`OnKeyCollected`) | `0` | **`+0.5`** | 획득 시 7초간 플레이어 소리 발생 |
-| **탈출 성공** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L491) (`OnPlayerEscaped`) | **`-1.0`** | **`+0.5`** | 열쇠 포함 플레이어 총 **`+1.0`** |
-| **플레이어 체포** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L496) (`EndEpisodeByCatch`) | **`+1.0`** | **`-1.0`** | 즉시 에피소드 종료 |
-| **제한 시간 초과** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L501) (`OnEpisodeTimeout`, `9000`스텝) | **`-0.5`** | **`-0.5`** | 플레이어가 열쇠를 얻었으면 총합 `0.0` |
+| **탈출 성공** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L552) (`OnPlayerEscaped`) | **`-1.0`** | **`+0.5`** | 열쇠 포함 플레이어 총 **`+1.0`** |
+| **플레이어 체포** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L557) (`EndEpisodeByCatch`) | **`+1.0`** | **`-1.0`** | 즉시 에피소드 종료 |
+| **제한 시간 초과** | [MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs#L562) (`OnEpisodeTimeout`, `9000`스텝) | **`-0.5`** | **`-0.5`** | 플레이어가 열쇠를 얻었으면 총합 `0.0` |
 | **중간 보상 / 시간 감점** | - | `0` | `0` | 매 스텝 감점·시야·접근 보상 모두 없음 |
 
 ### 2. 내재적 보상 (`curiosity`, ICM) — [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)
@@ -201,18 +237,21 @@
 - **`Player`**: `strength = 0.0012` (`gamma = 0.99`, `hidden = 128 × 2`, `lr = 3.0e-4`) — Noisy-TV 수익 역전 방지 및 열쇠·탈출 탐색 균형
 
 ### 3. 핵심 환경 & 학습 설정
+- **이동 속도**: `Enemy moveSpeed = 6.5` / `Player moveSpeed = 6.0`
 - **초반 술래 대기**: `enemyPrepDuration = 5.0초` (대기 중 적 이동·상자 조작 불가)
-- **스폰**: `randomizeSymmetricSpawn = true` (매 판 50% 확률로 `Player`↔`Enemy` 초기 위치 반전)
+- **스폰**: `randomizeSymmetricSpawn = false` (고정 스폰)
+- **상자 설정**: `MovableBox.startLocked = true`, `unlockDuration = 3.0초` (8개 상자 모두 잠긴 상태로 시작)
+- **랜덤 맵**: `MazeLayoutRandomizer` (`RandomWalls` 12개·`RandomBoxes` 4개 활성 비율 `30~70%`, 대칭 페어링 비활성화, 2D 격자 BFS 갇힘 방지 검증)
 - **소리**: `soundDuration = 7.0초` (열쇠 획득·상자 조작 시에만 발생)
-- **센서/관측**: `m_RaysPerDirection = 16` (`33`개 레이, `obs_0 = 264`), 벡터 관측 `Enemy 5차원 / Player 6차원`, LSTM `memory_size = 256`
-- **학습 파라미터**: `max_steps = 10,000,000`, `batch_size = 512`, `buffer_size = 10,240`, `time_horizon = 256`, `lr = 3.0e-4 (constant)`, `beta = 2.0e-3 (linear)`, `epsilon = 0.2 (linear)`
+- **센서/관측**: `m_RaysPerDirection = 16` (`33`개 레이, `m_SphereCastRadius = 0.4`, `obs_0 = 264`), 벡터 관측 `Enemy 5차원 / Player 6차원`, LSTM `memory_size = 256`
+- **학습 파라미터**: `max_steps = 10,000,000` (Enemy/Player 동일), `batch_size = 512`, `buffer_size = 10,240`, `time_horizon = 256`, `lr = 3.0e-4 (constant)`, `beta = 2.0e-3 (linear)`, `epsilon = 0.2 (linear)`
 
 ---
 
-## 다음 테스트(`test_16` 검토 방향)
+## 다음 테스트(`test_18` 검토 방향)
 
-- **1차 검증**: Unity 에디터에서 [Enemy.onnx](file:///c:/Users/qwer/Documents/unity/results/test_15/Enemy.onnx), [Player.onnx](file:///c:/Users/qwer/Documents/unity/results/test_15/Player.onnx) 실제 움직임 확인 (`beta_schedule: linear`로 후반 흔들림 감소 여부 점검)
-- **추가 균형 조정 필요 시**: `--initialize-from=test_15` 이어받기 또는 실제 `enemyPrepDuration = 3~4초` 적용([unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity) 16개 `MazeArea` 저장 확인 후 빌드) 검토
+- **이어받기 추가 학습 (`--initialize-from=test_17`)**: [tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml) 수정 없이 `test_17` 가중치를 이어받아 `1,000만` 스텝 추가 학습 진행 (플레이어의 잠긴 상자 해제·탈출 정책을 유지한 상태에서 적의 추격 반격 및 공방 수렴 확인)
+- **1차 육안 검증**: Unity 에디터에서 [Enemy.onnx](file:///c:/Users/qwer/Documents/unity/results/test_17/Enemy.onnx), [Player.onnx](file:///c:/Users/qwer/Documents/unity/results/test_17/Player.onnx) 실제 플레이(잠긴 상자 해제·우회·탈출 동선) 확인
 
 ---
 
@@ -257,6 +296,19 @@
 - **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs), [PlayerAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/PlayerAgent.cs)**: 타임아웃 페널티 반영 주석 동기화
 - **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `curiosity.strength` `0.0006 -> 0.0015` 상향, `beta` `3.0e-3 -> 2.0e-3` 하향
 
-### 8단계 (`test_14` -> `test_15` 반영, 현재 워킹 트리)
+### 8단계 (`test_14` -> `test_15` 반영)
 - **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `enemyPrepDuration = 5.0f` 동기화 ([unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity) 16개 `MazeArea`와 21:36 빌드 모두 `5` 유지 상태였음)
 - **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `max_steps` `5,000,000 -> 10,000,000`, `Enemy/Player curiosity.strength` `0.0015 -> 0.0012`, `beta_schedule` `constant -> linear` (`learning_rate_schedule: constant`, `epsilon_schedule: linear` 유지)
+
+### 9단계 (`test_15` -> `test_16` 반영)
+- **[MazeLayoutRandomizer.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeLayoutRandomizer.cs)**: `RandomWalls`(7개) 및 `RandomBoxes`(4개) 에피소드별 무작위 On/Off(30~70%), 벽-상자 겹침 제거, 2D 격자 BFS 연결성 검증 추가 (`enforceWallSymmetry = false`, `enforceBoxSymmetry = false`)
+- **[MazeArea.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MazeArea.cs)**: `layoutRandomizer` 연동(`RandomWalls`/`RandomBoxes` 수집 및 에피소드 리셋 시 `ApplyForNextEpisode()` 호출), `randomizeSymmetricSpawn = false` (고정 스폰 복구)
+- **[MovableBox.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MovableBox.cs)**: `ResetBox()` 내 `EnsureComponents()` 호출 및 비활성 상자 `SetIgnoreCollision` 안전 가드 추가
+- **[unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity)**: `m_SphereCastRadius` `0.25 -> 0.4`, 랜덤 벽/상자 배치 및 16개 `MazeArea` 복제 반영
+- **[tag_game.yaml](file:///c:/Users/qwer/Documents/unity/config/tag_game.yaml)**: `Enemy` `max_steps` `15,000,000 -> 10,000,000` (`Player`와 통일)
+
+### 10단계 (`test_16` -> `test_17` 반영, 현재 워킹 트리)
+- **[EnemyAgent.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/EnemyAgent.cs)**: `Reset()` 기본 `moveSpeed` `6.5f` 설정
+- **[MovableBox.cs](file:///c:/Users/qwer/Documents/unity/Assets/Scripts/MovableBox.cs)**: `startLocked` 기본값 `true` 변경, 에디터 Scene 뷰 색상 즉시 반영(`OnValidate()` 및 Edit Mode `GetCurrentColor()`/`UpdateVisualState()` 보강)
+- **[RandomWall_Material.mat](file:///c:/Users/qwer/Documents/unity/Assets/RandomWall_Material.mat)**: 랜덤 벽 전용 주황색 벽돌 머티리얼 추가
+- **[unity.unity](file:///c:/Users/qwer/Documents/unity/Assets/unity.unity)**: 좌우대칭 루프형 새 맵 적용(`RandomWalls` 12개, `RandomBoxes` 4개 보라/청록 색상, 상자 8개 `startLocked = 1`, `Enemy moveSpeed = 6.5`), 16개 `MazeArea` 복제 및 재빌드 반영
