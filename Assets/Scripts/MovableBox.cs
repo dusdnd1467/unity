@@ -10,9 +10,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class MovableBox : MonoBehaviour
 {
-    /// <summary>운반 중 고속 이동 시 상자가 손에서 떨어지지 않도록 허용하는 추가 거리 여유치</summary>
-    private const float GrabRangeMargin = 2.5f;
-
     /// <summary>잠금 해제 채널링 진행 중 주기적으로 소리를 발생시키는 간격 (초)</summary>
     private const float UnlockSoundInterval = 0.5f;
 
@@ -38,6 +35,9 @@ public class MovableBox : MonoBehaviour
 
     [Tooltip("에피소드 시작 시 기본 고정 여부")]
     public bool startLocked = true;
+
+    [Tooltip("운반 중 에이전트 중심에서 상자 표면까지의 앞쪽 여유 거리 (m)")]
+    public float carryClearance = 0.8f;
 
     [Header("쿨타임 설정")]
     [Tooltip("상자가 잠긴 직후 잠금 해제를 시도할 수 있을 때까지의 쿨타임 (초)")]
@@ -87,7 +87,7 @@ public class MovableBox : MonoBehaviour
 
     private InitialPose initialPose;
 
-    private Vector3 grabOffset;
+    private MazeAgentBase currentCarrierAgent;
     private float unlockSoundTimer;
     private float unlockAvailableTime;
     private float lastVisualUnlockNormalized = -1f;
@@ -184,20 +184,17 @@ public class MovableBox : MonoBehaviour
     /// </summary>
     private void FixedUpdate()
     {
-        // 1. 운반(Grab) 이동 처리
+        // 1. 운반(Grab) 이동 처리 — 마지막 이동 방향 앞쪽으로 즉시 배치
         if (currentCarrier != null)
         {
-            if (isLocked
-                || !currentCarrier.activeInHierarchy
-                || GetSurfaceDistance(currentCarrier.transform.position) > interactionDistance + GrabRangeMargin)
+            if (isLocked || !currentCarrier.activeInHierarchy)
             {
                 StopGrab();
             }
             else
             {
-                Vector3 desiredPos = currentCarrier.transform.position + grabOffset;
-                desiredPos.y = initialPose.Position.y;
-                rb.MovePosition(desiredPos);
+                Vector3 targetPos = ComputeCarryPosition(currentCarrier, currentCarrierAgent);
+                rb.MovePosition(targetPos);
             }
         }
 
@@ -228,6 +225,35 @@ public class MovableBox : MonoBehaviour
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// 운반자가 마지막으로 이동한 방향 앞쪽의 상자 배치 좌표를 계산합니다.
+    /// </summary>
+    private Vector3 ComputeCarryPosition(GameObject carrier, MazeAgentBase carrierAgent)
+    {
+        Vector3 dir = (carrierAgent != null && carrierAgent.LastMoveDirection.sqrMagnitude > 0.0001f)
+            ? carrierAgent.LastMoveDirection
+            : Vector3.forward;
+        dir.y = 0f;
+        if (dir.sqrMagnitude <= 0.0001f) dir = Vector3.forward;
+        dir.Normalize();
+
+        Vector3 lossy = transform.lossyScale;
+        Vector3 absScale = new Vector3(Mathf.Abs(lossy.x), Mathf.Abs(lossy.y), Mathf.Abs(lossy.z));
+        Vector3 half = boxCollider != null
+            ? Vector3.Scale(boxCollider.size * 0.5f, absScale)
+            : absScale * 0.5f;
+        float boxRadiusAlongDir = Mathf.Abs(dir.x) * half.x + Mathf.Abs(dir.z) * half.z;
+
+        Vector3 target = carrier.transform.position + dir * (boxRadiusAlongDir + Mathf.Max(0.1f, carryClearance));
+        if (boxCollider != null && boxCollider.center.sqrMagnitude > 0.0001f)
+        {
+            Vector3 centerOffset = transform.TransformVector(new Vector3(boxCollider.center.x, 0f, boxCollider.center.z));
+            target -= centerOffset;
+        }
+        target.y = initialPose.Position.y;
+        return target;
     }
 
     /// <summary>
@@ -324,8 +350,11 @@ public class MovableBox : MonoBehaviour
         if (currentCarrier == actor) return true;
 
         currentCarrier = actor;
-        grabOffset = transform.position - actor.transform.position;
-        grabOffset.y = 0f;
+        currentCarrierAgent = actor.GetComponent<MazeAgentBase>();
+
+        Vector3 targetPos = ComputeCarryPosition(currentCarrier, currentCarrierAgent);
+        rb.position = targetPos;
+        transform.position = targetPos;
 
         SetIgnoreCollision(actor, true);
         UpdateVisualState();
@@ -356,6 +385,7 @@ public class MovableBox : MonoBehaviour
 
         GameObject carrier = currentCarrier;
         currentCarrier = null;
+        currentCarrierAgent = null;
         SetIgnoreCollision(carrier, false);
         UpdateVisualState();
 

@@ -37,16 +37,19 @@ public class PlayerAgent : MazeAgentBase
     }
 
     /// <summary>
-    /// 플레이어의 강화학습 벡터 관측(Vector Observation, 총 6차원)을 수집합니다.
+    /// 플레이어의 강화학습 벡터 관측(Vector Observation, 총 12차원)을 수집합니다.
     /// 1. 열쇠 소지 여부 (1차원)
     /// 2. 적이 낸 소리의 상대 위치 및 남은 시간 비율 (4차원)
     /// 3. 상자 운반 여부 (1차원)
+    /// 4. 본인 맵 로컬 위치 (x, z) 정규화 값 (2차원)
+    /// 5. 탈출문 2개 상대 위치 (dx, dz) 정규화 값 (4차원)
     /// </summary>
     public override void CollectObservations(VectorSensor sensor)
     {
         sensor.AddObservation(hasKey ? 1.0f : 0.0f);
         AddSoundObservation(sensor, SoundSource.Enemy);
         AddBoxCarryObservation(sensor);
+        AddMinimapObservations(sensor);
     }
 
     /// <summary>

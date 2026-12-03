@@ -1,0 +1,123 @@
+{
+    "Enemy": {
+        "checkpoints": [
+            {
+                "steps": 8499968,
+                "file_path": "results\\test_20\\Enemy\\Enemy-8499968.onnx",
+                "reward": null,
+                "creation_time": 1796230695.9186335,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Enemy\\Enemy-8499968.pt"
+                ]
+            },
+            {
+                "steps": 8999936,
+                "file_path": "results\\test_20\\Enemy\\Enemy-8999936.onnx",
+                "reward": null,
+                "creation_time": 1796231001.2723784,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Enemy\\Enemy-8999936.pt"
+                ]
+            },
+            {
+                "steps": 9499904,
+                "file_path": "results\\test_20\\Enemy\\Enemy-9499904.onnx",
+                "reward": null,
+                "creation_time": 1796231302.79292,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Enemy\\Enemy-9499904.pt"
+                ]
+            },
+            {
+                "steps": 9999872,
+                "file_path": "results\\test_20\\Enemy\\Enemy-9999872.onnx",
+                "reward": null,
+                "creation_time": 1796231607.136682,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Enemy\\Enemy-9999872.pt"
+                ]
+            },
+            {
+                "steps": 10001664,
+                "file_path": "results\\test_20\\Enemy\\Enemy-10001664.onnx",
+                "reward": null,
+                "creation_time": 1796231607.6551886,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Enemy\\Enemy-10001664.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10001664,
+            "file_path": "results\\test_20\\Enemy.onnx",
+            "reward": null,
+            "creation_time": 1796231607.6551886,
+            "auxillary_file_paths": [
+                "results\\test_20\\Enemy\\Enemy-10001664.pt"
+            ]
+        }
+    },
+    "Player": {
+        "checkpoints": [
+            {
+                "steps": 8499968,
+                "file_path": "results\\test_20\\Player\\Player-8499968.onnx",
+                "reward": null,
+                "creation_time": 1796230696.3364775,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Player\\Player-8499968.pt"
+                ]
+            },
+            {
+                "steps": 8999936,
+                "file_path": "results\\test_20\\Player\\Player-8999936.onnx",
+                "reward": null,
+                "creation_time": 1796231002.548736,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Player\\Player-8999936.pt"
+                ]
+            },
+            {
+                "steps": 9499904,
+                "file_path": "results\\test_20\\Player\\Player-9499904.onnx",
+                "reward": null,
+                "creation_time": 1796231303.229552,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Player\\Player-9499904.pt"
+                ]
+            },
+            {
+                "steps": 9999872,
+                "file_path": "results\\test_20\\Player\\Player-9999872.onnx",
+                "reward": null,
+                "creation_time": 1796231607.470279,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Player\\Player-9999872.pt"
+                ]
+            },
+            {
+                "steps": 10001664,
+                "file_path": "results\\test_20\\Player\\Player-10001664.onnx",
+                "reward": null,
+                "creation_time": 1796231607.7440002,
+                "auxillary_file_paths": [
+                    "results\\test_20\\Player\\Player-10001664.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10001664,
+            "file_path": "results\\test_20\\Player.onnx",
+            "reward": null,
+            "creation_time": 1796231607.7440002,
+            "auxillary_file_paths": [
+                "results\\test_20\\Player\\Player-10001664.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}
