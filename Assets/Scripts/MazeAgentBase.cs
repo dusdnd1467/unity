@@ -17,6 +17,9 @@ public abstract class MazeAgentBase : Agent
     /// <summary>위치 관측값 정규화 계수 (월드 좌표 거리를 신경망 입력 범위인 약 [-1, 1]로 스케일링)</summary>
     protected const float ObservationPositionScale = 0.05f;
 
+    /// <summary>미니맵 관측에 포함할 고정 탈출문 슬롯 수</summary>
+    private const int MinimapDoorSlots = 2;
+
     /// <summary>상자 상호작용 액션: 현재 상태 유지</summary>
     private const int BoxActionNone = 0;
 
@@ -56,6 +59,9 @@ public abstract class MazeAgentBase : Agent
     /// <summary>강화학습 정책의 이전 상자 액션 (0->1 변경 순간인 Rising Edge 감지용)</summary>
     private int lastPolicyBoxAction;
 
+    /// <summary>에이전트가 마지막으로 입력한 수평 이동 방향 (상자 앞쪽 배치용)</summary>
+    private Vector3 lastMoveDirection = Vector3.forward;
+
     public bool UseWasd => useWasd;
     public bool UseArrows => useArrows;
 
@@ -77,6 +83,9 @@ public abstract class MazeAgentBase : Agent
 
     /// <summary>현재 에이전트가 상자를 잡고 운반 중인지 여부</summary>
     public bool IsCarryingBox => activeBox != null && activeBox.CurrentCarrier == gameObject;
+
+    /// <summary>에이전트가 마지막으로 입력한 수평 이동 방향 (정규화 벡터)</summary>
+    public Vector3 LastMoveDirection => lastMoveDirection;
 
     /// <summary>파생 클래스에서 정의하는 고유 소리 주체 (Player / Enemy)</summary>
     protected abstract SoundSource MySoundSource { get; }
@@ -158,6 +167,7 @@ public abstract class MazeAgentBase : Agent
 
         latchedTapAction = BoxActionNone;
         lastPolicyBoxAction = BoxActionNone;
+        lastMoveDirection = Vector3.forward;
 
         if (!rb.isKinematic)
         {
@@ -198,6 +208,10 @@ public abstract class MazeAgentBase : Agent
         var continuous = actions.ContinuousActions;
         Vector3 moveInput = new Vector3(continuous[0], 0f, continuous[1]);
         if (moveInput.sqrMagnitude > 1f) moveInput.Normalize();
+        if (moveInput.sqrMagnitude > 0.0001f)
+        {
+            lastMoveDirection = moveInput.normalized;
+        }
 
         // 상자 잠금 해제 중에는 움직이지 못하도록 속도 0 적용
         float speed = IsChannelingBox() ? 0f : moveSpeed;
@@ -339,6 +353,48 @@ public abstract class MazeAgentBase : Agent
     protected void AddBoxCarryObservation(VectorSensor sensor)
     {
         sensor.AddObservation(IsCarryingBox ? 1.0f : 0.0f);
+    }
+
+    /// <summary>
+    /// 미니맵 정보로 본인 맵 로컬 위치 (x, z) 2차원과 탈출문 2개의 상대 위치 (dx, dz) 4차원(총 6차원)을
+    /// [-1, 1] 범위로 정규화하여 벡터 센서에 추가합니다. (열쇠 위치는 포함하지 않음)
+    /// </summary>
+    /// <param name="sensor">관측 데이터를 기록할 벡터 센서</param>
+    protected void AddMinimapObservations(VectorSensor sensor)
+    {
+        if (area == null)
+        {
+            for (int i = 0; i < 2 + MinimapDoorSlots * 2; i++)
+            {
+                sensor.AddObservation(0f);
+            }
+            return;
+        }
+
+        float halfSize = Mathf.Max(1f, area.arenaHalfSize);
+        float fullSpan = halfSize * 2f;
+
+        // 1. 본인 맵 로컬 위치 (2차원, [-1, 1])
+        Vector3 selfLocal = area.transform.InverseTransformPoint(transform.position);
+        sensor.AddObservation(Mathf.Clamp(selfLocal.x / halfSize, -1f, 1f));
+        sensor.AddObservation(Mathf.Clamp(selfLocal.z / halfSize, -1f, 1f));
+
+        // 2. 탈출문 2개 상대 위치 (4차원, [-1, 1])
+        var doors = area.doors;
+        for (int i = 0; i < MinimapDoorSlots; i++)
+        {
+            if (doors != null && i < doors.Count && doors[i] != null)
+            {
+                Vector3 doorLocal = area.transform.InverseTransformPoint(doors[i].transform.position);
+                sensor.AddObservation(Mathf.Clamp((doorLocal.x - selfLocal.x) / fullSpan, -1f, 1f));
+                sensor.AddObservation(Mathf.Clamp((doorLocal.z - selfLocal.z) / fullSpan, -1f, 1f));
+            }
+            else
+            {
+                sensor.AddObservation(0f);
+                sensor.AddObservation(0f);
+            }
+        }
     }
 
     /// <summary>

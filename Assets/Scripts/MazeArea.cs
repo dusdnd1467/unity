@@ -23,6 +23,16 @@ public struct InitialPose
 
     public Vector3 Position => position;
 
+    public InitialPose WithOffset(Vector3 offset)
+    {
+        return new InitialPose
+        {
+            position = position + offset,
+            rotation = rotation,
+            captured = captured
+        };
+    }
+
     public void CaptureOnce(Transform target)
     {
         if (captured || target == null) return;
@@ -146,7 +156,7 @@ public class MazeArea : MonoBehaviour
     public EnemyAgent enemy;
 
     [Header("계층 컨테이너")]
-    [Tooltip("조작 가능한 상자(MovableBox)들을 담는 루트 컨테이너 (미지정 시 Cubes 탐색)")]
+    [Tooltip("조작 가능한 상자(MovableBox)들을 담는 루트 컨테이너 (미지정 시 Boxes 탐색)")]
     [SerializeField] private Transform boxesRoot;
 
     [Tooltip("벽(Wall) 오브젝트들을 담는 루트 컨테이너 (미지정 시 Walls 탐색)")]
@@ -170,8 +180,8 @@ public class MazeArea : MonoBehaviour
     public float soundDuration = 7.0f;
 
     [Header("에피소드 제한 시간 설정")]
-    [Tooltip("에피소드 최대 물리 스텝 수 (50Hz 기준 9000 = 180초, 0 이하이면 타임아웃 비활성화)")]
-    public int maxEpisodeSteps = 9000;
+    [Tooltip("에피소드 최대 물리 스텝 수 (50Hz 기준 6000 = 120초, 0 이하이면 타임아웃 비활성화)")]
+    public int maxEpisodeSteps = 6000;
 
     [Tooltip("에피소드 시작 후 적(술래)이 스폰 위치에서 대기하는 준비 시간 (초, 0 이하이면 비활성화)")]
     public float enemyPrepDuration = 5.0f;
@@ -179,6 +189,13 @@ public class MazeArea : MonoBehaviour
     [Header("스폰 설정")]
     [Tooltip("에피소드 시작 시 50% 확률로 플레이어와 적의 초기 스폰 위치를 서로 맞바꿉니다")]
     public bool randomizeSymmetricSpawn = false;
+
+    [Tooltip("에피소드 시작 시 플레이어와 적의 초기 스폰 좌우(X) 무작위 분산 반경 (m, 0 이하이면 비활성화)")]
+    public float spawnHorizontalJitter = 8.0f;
+
+    [Header("맵 크기 설정")]
+    [Tooltip("미로 내부 절반 크기 (m, 50x50m 맵이면 25 — 미니맵 위치 정규화 기준)")]
+    public float arenaHalfSize = 25.0f;
 
     // 플레이어 / 적 소리 이벤트 (상대방이 감지)
     private SoundEvent playerSound;
@@ -254,17 +271,9 @@ public class MazeArea : MonoBehaviour
             doors.RemoveAll(door => door == null);
         }
 
-        if (!onlyIfMissing || boxes.Count == 0) CollectBoxes();
-        if (!onlyIfMissing || keys.Count == 0)
-        {
-            keys.Clear();
-            keys.AddRange(GetComponentsInChildren<KeyItem>(true));
-        }
-        if (!onlyIfMissing || doors.Count == 0)
-        {
-            doors.Clear();
-            doors.AddRange(GetComponentsInChildren<EscapeDoor>(true));
-        }
+        CollectBoxes();
+        CollectMissingChildren(keys, onlyIfMissing);
+        CollectMissingChildren(doors, onlyIfMissing);
 
         InitializeBoundObjects();
         SyncWallColliders();
@@ -274,7 +283,7 @@ public class MazeArea : MonoBehaviour
 
     private void ResolveContainerRoots()
     {
-        if (boxesRoot == null) boxesRoot = transform.Find("Cubes");
+        if (boxesRoot == null) boxesRoot = transform.Find("Boxes") ?? transform.Find("Cubes");
         if (wallsRoot == null) wallsRoot = transform.Find("Walls");
         if (layoutRandomizer == null) layoutRandomizer = GetComponent<MazeLayoutRandomizer>();
     }
@@ -283,14 +292,24 @@ public class MazeArea : MonoBehaviour
     {
         boxes.Clear();
         var seen = new HashSet<MovableBox>();
+        CollectBoxesFromRoot(transform, seen);
+    }
 
-        Transform primaryRoot = boxesRoot != null ? boxesRoot : transform;
-        CollectBoxesFromRoot(primaryRoot, seen);
-
-        Transform randomBoxesRoot = ResolveRandomBoxesRoot();
-        if (randomBoxesRoot != null)
+    private void CollectMissingChildren<T>(List<T> targetList, bool onlyIfMissing) where T : Component
+    {
+        if (!onlyIfMissing || targetList.Count == 0)
         {
-            CollectBoxesFromRoot(randomBoxesRoot, seen);
+            targetList.Clear();
+            targetList.AddRange(GetComponentsInChildren<T>(true));
+            return;
+        }
+
+        foreach (T item in GetComponentsInChildren<T>(true))
+        {
+            if (item != null && !targetList.Contains(item))
+            {
+                targetList.Add(item);
+            }
         }
     }
 
@@ -463,14 +482,24 @@ public class MazeArea : MonoBehaviour
             InitialPose enemyPose = enemy.InitialPose;
             bool swapSpawn = randomizeSymmetricSpawn && Random.value < 0.5f;
 
-            player.ResetPosition(swapSpawn ? enemyPose : playerPose);
-            enemy.ResetPosition(swapSpawn ? playerPose : enemyPose);
+            InitialPose targetPlayerPose = ApplyHorizontalSpawnJitter(swapSpawn ? enemyPose : playerPose);
+            InitialPose targetEnemyPose = ApplyHorizontalSpawnJitter(swapSpawn ? playerPose : enemyPose);
+
+            player.ResetPosition(targetPlayerPose);
+            enemy.ResetPosition(targetEnemyPose);
         }
         else
         {
-            if (player != null) player.ResetPosition();
-            if (enemy != null) enemy.ResetPosition();
+            if (player != null) player.ResetPosition(ApplyHorizontalSpawnJitter(player.InitialPose));
+            if (enemy != null) enemy.ResetPosition(ApplyHorizontalSpawnJitter(enemy.InitialPose));
         }
+    }
+
+    private InitialPose ApplyHorizontalSpawnJitter(InitialPose basePose)
+    {
+        if (spawnHorizontalJitter <= 0f) return basePose;
+        float xOffset = Random.Range(-spawnHorizontalJitter, spawnHorizontalJitter);
+        return basePose.WithOffset(transform.TransformVector(new Vector3(xOffset, 0f, 0f)));
     }
 
     /// <summary>
