@@ -5881,23 +5881,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 2056514497}
   randomBoxesRoot: {fileID: 1783647935}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &27589818
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5934,6 +5919,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &27589819
 Transform:
   m_ObjectHideFlags: 0
@@ -5957,6 +5944,7 @@ Transform:
   - {fileID: 579215512}
   - {fileID: 2056514497}
   - {fileID: 1783647935}
+  - {fileID: 29908536}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &27913495
@@ -6545,6 +6533,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 29876825}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &29908535
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 29908536}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &29908536
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 29908535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 27589819}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &30099070
 GameObject:
   m_ObjectHideFlags: 0
@@ -6826,23 +6845,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1307567914}
   randomBoxesRoot: {fileID: 1047051857}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &31213714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6879,6 +6883,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &31213715
 Transform:
   m_ObjectHideFlags: 0
@@ -6902,6 +6908,7 @@ Transform:
   - {fileID: 437440965}
   - {fileID: 1307567914}
   - {fileID: 1047051857}
+  - {fileID: 1559935348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &31444975 stripped
@@ -11747,6 +11754,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54221181}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &54225898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 54225902}
+  - component: {fileID: 54225899}
+  - component: {fileID: 54225901}
+  - component: {fileID: 54225900}
+  m_Layer: 0
+  m_Name: MapTopCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &54225899
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54225898}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 50
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!114 &54225900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54225898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+--- !u!81 &54225901
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54225898}
+  m_Enabled: 1
+--- !u!4 &54225902
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54225898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 30, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1314128423}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &54296231
 GameObject:
   m_ObjectHideFlags: 0
@@ -14629,6 +14773,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -14963,6 +15108,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -16996,23 +17142,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1813210627}
   randomBoxesRoot: {fileID: 1270325124}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &79011141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17049,6 +17180,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &79011142
 Transform:
   m_ObjectHideFlags: 0
@@ -17072,6 +17205,7 @@ Transform:
   - {fileID: 343902314}
   - {fileID: 1813210627}
   - {fileID: 1270325124}
+  - {fileID: 1566947209}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &79105939
@@ -18210,6 +18344,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -25773,6 +25908,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -26107,6 +26243,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -27118,6 +27255,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -30225,6 +30363,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -31277,23 +31416,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 397385383}
   randomBoxesRoot: {fileID: 1270969114}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &153535173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31330,6 +31454,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &153535174
 Transform:
   m_ObjectHideFlags: 0
@@ -31353,6 +31479,7 @@ Transform:
   - {fileID: 1753252548}
   - {fileID: 397385383}
   - {fileID: 1270969114}
+  - {fileID: 951707296}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &153545650
@@ -40134,23 +40261,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1498952496}
   randomBoxesRoot: {fileID: 495750068}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &199580973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40187,6 +40299,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &199580974
 Transform:
   m_ObjectHideFlags: 0
@@ -40210,6 +40324,7 @@ Transform:
   - {fileID: 1447828630}
   - {fileID: 1498952496}
   - {fileID: 495750068}
+  - {fileID: 1723466925}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &199721840
@@ -41467,23 +41582,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 2113360720}
   randomBoxesRoot: {fileID: 1446351871}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &206775254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41520,6 +41620,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &206775255
 Transform:
   m_ObjectHideFlags: 0
@@ -41543,6 +41645,7 @@ Transform:
   - {fileID: 419408086}
   - {fileID: 2113360720}
   - {fileID: 1446351871}
+  - {fileID: 1137482305}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &207448752
@@ -41595,6 +41698,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -45167,6 +45271,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 224678111}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &224799531
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 224799532}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &224799532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224799531}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1182722032}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &224896095
 GameObject:
   m_ObjectHideFlags: 0
@@ -50237,23 +50372,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1007142478}
   randomBoxesRoot: {fileID: 970047169}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &249811985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50290,6 +50410,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &249811986
 Transform:
   m_ObjectHideFlags: 0
@@ -50313,6 +50435,7 @@ Transform:
   - {fileID: 1867695798}
   - {fileID: 1007142478}
   - {fileID: 970047169}
+  - {fileID: 1783847205}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &249902533
@@ -52284,6 +52407,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 260470325}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &261081772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 261081773}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &261081773
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261081772}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1265105513}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &261281606
 GameObject:
   m_ObjectHideFlags: 0
@@ -57223,6 +57377,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -58038,6 +58193,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -58406,52 +58562,6 @@ Transform:
   - {fileID: 1953969866}
   m_Father: {fileID: 1916991937}
   m_LocalEulerAnglesHint: {x: 35.75, y: -0.119, z: -179.22}
---- !u!1 &298848102
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 298848104}
-  - component: {fileID: 298848103}
-  m_Layer: 0
-  m_Name: MiniMapManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &298848103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 298848102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c37ea6e9079e01248ba2c51b031fa370, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  firstPersonCamera: {fileID: 1857764537}
-  topViewCamera: {fileID: 895356637}
---- !u!4 &298848104
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 298848102}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.6201544, y: -23.788479, z: 137.84633}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &298959897
 GameObject:
   m_ObjectHideFlags: 0
@@ -59034,6 +59144,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 300482165}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &300499465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 300499466}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &300499466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300499465}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1243435189}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &300739822
 GameObject:
   m_ObjectHideFlags: 0
@@ -61415,6 +61556,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 313319394}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &313436013
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 313436014}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &313436014
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313436013}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1777497799}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &313547808
 GameObject:
   m_ObjectHideFlags: 0
@@ -63567,6 +63739,143 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 326206302}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &326977234
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 326977235}
+  - component: {fileID: 326977238}
+  - component: {fileID: 326977237}
+  - component: {fileID: 326977236}
+  m_Layer: 0
+  m_Name: MiniMapCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &326977235
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326977234}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 30, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1314128423}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &326977236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326977234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+--- !u!81 &326977237
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326977234}
+  m_Enabled: 1
+--- !u!20 &326977238
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326977234}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 1
+  orthographic size: 50
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 8400000, guid: 823c319d0300f0045a34a6f68b7e07ce, type: 2}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
 --- !u!1 &327377901
 GameObject:
   m_ObjectHideFlags: 0
@@ -66563,6 +66872,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -68929,23 +69239,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 2060810508}
   randomBoxesRoot: {fileID: 265009888}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &348739377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68982,6 +69277,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &348739378
 Transform:
   m_ObjectHideFlags: 0
@@ -69005,6 +69302,7 @@ Transform:
   - {fileID: 1581762929}
   - {fileID: 2060810508}
   - {fileID: 265009888}
+  - {fileID: 869189350}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &349812041
@@ -74041,6 +74339,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -74273,6 +74572,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -74603,6 +74903,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2123054264}
+  - {fileID: 1105563443}
   m_Father: {fileID: 1688796910}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &376473983
@@ -75655,6 +75956,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -77884,6 +78186,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -80455,6 +80758,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -84837,23 +85141,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1757665248}
   randomBoxesRoot: {fileID: 1635396923}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &421696008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84890,6 +85179,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &421696009
 Transform:
   m_ObjectHideFlags: 0
@@ -84913,6 +85204,7 @@ Transform:
   - {fileID: 1027451858}
   - {fileID: 1757665248}
   - {fileID: 1635396923}
+  - {fileID: 1045686065}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &421759980
@@ -87712,6 +88004,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -87836,6 +88129,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -89295,6 +89589,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -94229,6 +94524,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -95711,6 +96007,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -98026,6 +98323,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -98500,6 +98798,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -102456,6 +102755,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -103177,6 +103477,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -105088,6 +105389,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -105912,6 +106214,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -109099,6 +109402,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 528348563}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &528512338
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 528512339}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &528512339
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528512338}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1688796910}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &529154438
 GameObject:
   m_ObjectHideFlags: 0
@@ -110115,6 +110449,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -114572,6 +114907,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -116584,6 +116920,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -118514,6 +118851,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -124387,6 +124725,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -127054,6 +127393,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -127436,6 +127776,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610075050}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &610092946
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 610092947}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &610092947
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610092946}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 946315924}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &610146134
 GameObject:
   m_ObjectHideFlags: 0
@@ -129095,6 +129466,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -129723,6 +130095,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 616549558}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &617167605
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 617167606}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &617167606
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617167605}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1669735476}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &617412953
 GameObject:
   m_ObjectHideFlags: 0
@@ -130112,6 +130515,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -131439,6 +131843,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -133633,6 +134038,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -134689,6 +135095,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -135892,6 +136299,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -137301,6 +137709,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 134622388}
+  - {fileID: 1128895752}
   m_Father: {fileID: 27589819}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &646217889
@@ -137911,23 +138320,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 26381160}
   randomBoxesRoot: {fileID: 1320053272}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &647632548
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137964,6 +138358,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &647632549
 Transform:
   m_ObjectHideFlags: 0
@@ -137987,6 +138383,7 @@ Transform:
   - {fileID: 45196663}
   - {fileID: 26381160}
   - {fileID: 1320053272}
+  - {fileID: 1460841093}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &648380625
@@ -144895,6 +145292,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -150920,6 +151318,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699725605}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &699929100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 699929101}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &699929101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699929100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1561815230}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &700587014
 GameObject:
   m_ObjectHideFlags: 0
@@ -165743,6 +166172,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -167132,6 +167562,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 775526177}
   m_Mesh: {fileID: 4300000, guid: 5c110d166f8cf5e43a67189df03ac3ad, type: 3}
+--- !u!1 &775560359
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 775560360}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &775560360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775560359}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 957509056}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &777048100
 GameObject:
   m_ObjectHideFlags: 0
@@ -167673,6 +168134,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -168032,6 +168494,108 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779537514}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &779589174
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779589178}
+  - component: {fileID: 779589177}
+  - component: {fileID: 779589176}
+  - component: {fileID: 779589175}
+  m_Layer: 5
+  m_Name: TrainingCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &779589175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779589174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &779589176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779589174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &779589177
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779589174}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &779589178
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779589174}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1755198408}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &781153887
 GameObject:
   m_ObjectHideFlags: 0
@@ -168082,6 +168646,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -168982,6 +169547,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -176231,6 +176797,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -180328,23 +180895,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1571666437}
   randomBoxesRoot: {fileID: 405074935}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &837251779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180381,6 +180933,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &837251780
 Transform:
   m_ObjectHideFlags: 0
@@ -180404,6 +180958,7 @@ Transform:
   - {fileID: 1376937328}
   - {fileID: 1571666437}
   - {fileID: 405074935}
+  - {fileID: 1653054280}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &837262173
@@ -186319,6 +186874,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 868791469}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &869189349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 869189350}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &869189350
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869189349}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 348739378}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &869558971
 GameObject:
   m_ObjectHideFlags: 0
@@ -191640,7 +192226,7 @@ GameObject:
   - component: {fileID: 895356636}
   - component: {fileID: 895356635}
   m_Layer: 0
-  m_Name: TopViewCamera
+  m_Name: OverviewCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -191732,8 +192318,8 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
-  orthographic: 0
-  orthographic size: 5
+  orthographic: 1
+  orthographic size: 180
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -191757,12 +192343,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 895356634}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 150, y: 328.65665, z: 150}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 54.47017, y: 324.39706, z: 67.49545}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1314128423}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &895734188
 GameObject:
@@ -191992,6 +192578,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -194014,6 +194601,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1487031200}
+  - {fileID: 1069839178}
   m_Father: {fileID: 153535174}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &903161487
@@ -196347,6 +196935,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -198265,6 +198854,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -199379,6 +199969,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -200526,6 +201117,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -203644,6 +204236,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1603230131}
+  - {fileID: 610092947}
   m_Father: {fileID: 1777497799}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &946381981
@@ -204772,6 +205365,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 950902026}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &951707295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 951707296}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &951707296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951707295}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 153535174}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &951978078
 GameObject:
   m_ObjectHideFlags: 0
@@ -205965,6 +206589,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -206717,6 +207342,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2055568523}
+  - {fileID: 775560360}
   m_Father: {fileID: 206775255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &958222853
@@ -214425,6 +215051,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -214581,6 +215208,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -221912,6 +222540,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -222136,6 +222765,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -222486,6 +223116,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -228735,6 +229366,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1045522560}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1045686064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1045686065}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1045686065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045686064}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 421696009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1046828951
 GameObject:
   m_ObjectHideFlags: 0
@@ -229046,6 +229708,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -230153,6 +230816,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -232950,6 +233614,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -234295,6 +234960,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1069767361}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1069839177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1069839178}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1069839178
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069839177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 902787369}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1070428212
 GameObject:
   m_ObjectHideFlags: 0
@@ -236696,6 +237392,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -240186,6 +240883,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -240310,6 +241008,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -241268,6 +241967,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1103792479}
   m_Mesh: {fileID: 4300000, guid: 5c110d166f8cf5e43a67189df03ac3ad, type: 3}
+--- !u!1 &1105563442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1105563443}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1105563443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1105563442}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 376427982}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1105955720
 GameObject:
   m_ObjectHideFlags: 0
@@ -242763,6 +243493,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -243364,6 +244095,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1655062220}
+  - {fileID: 1203303828}
   m_Father: {fileID: 348739378}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1117639110
@@ -243607,6 +244339,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 345682919}
+  - {fileID: 1694847054}
   m_Father: {fileID: 1243413007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1118392939
@@ -244694,6 +245427,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1436603531}
+  - {fileID: 1587672745}
   m_Father: {fileID: 79011142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1123913218
@@ -245602,6 +246336,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128448516}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1128895751
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1128895752}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1128895752
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128895751}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 645810514}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1129648225
 GameObject:
   m_ObjectHideFlags: 0
@@ -247262,6 +248027,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -248122,6 +248888,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1137421156}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1137482304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1137482305}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1137482305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137482304}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 206775255}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1137809078
 GameObject:
   m_ObjectHideFlags: 0
@@ -256427,6 +257224,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2134783552}
+  - {fileID: 224799532}
   m_Father: {fileID: 199580974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1183778956
@@ -259311,6 +260109,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -261218,6 +262017,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1202538745}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1203303827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1203303828}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1203303828
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203303827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1117577282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1203392825
 GameObject:
   m_ObjectHideFlags: 0
@@ -261338,6 +262168,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -265903,6 +266734,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -266963,6 +267795,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -267463,6 +268296,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1227099326}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1227181578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1227181579}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1227181579
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227181578}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1243413007}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1227497746
 GameObject:
   m_ObjectHideFlags: 0
@@ -271486,23 +272350,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 68915331}
   randomBoxesRoot: {fileID: 454463493}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &1243413006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271539,6 +272388,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &1243413007
 Transform:
   m_ObjectHideFlags: 0
@@ -271562,6 +272413,7 @@ Transform:
   - {fileID: 958222854}
   - {fileID: 68915331}
   - {fileID: 454463493}
+  - {fileID: 1227181579}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1243435180
@@ -271805,6 +272657,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1901727375}
+  - {fileID: 300499466}
   m_Father: {fileID: 421696009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1243706800
@@ -273617,6 +274470,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -274534,6 +275388,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 268296444}
+  - {fileID: 1913163326}
   m_Father: {fileID: 249811986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1256794268
@@ -275275,6 +276130,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -275808,6 +276664,7 @@ Transform:
   m_Children:
   - {fileID: 973288968}
   - {fileID: 1857764540}
+  - {fileID: 261081773}
   m_Father: {fileID: 1975631462}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1265105514
@@ -286931,6 +287788,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1308990542}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1309399972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1309399973}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1309399973
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309399972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1933864951}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1309504481
 GameObject:
   m_ObjectHideFlags: 0
@@ -288107,6 +288995,100 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1313109684}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1314128422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1314128423}
+  - component: {fileID: 1314128424}
+  m_Layer: 0
+  m_Name: CameraManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1314128423
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314128422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 95.52983, y: 4.2595744, z: 82.50455}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 895356638}
+  - {fileID: 54225902}
+  - {fileID: 1850406162}
+  - {fileID: 326977235}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1314128424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1314128422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450c36a70cd1c5645b0ddf6553474124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  overviewCamera: {fileID: 895356637}
+  mapTopCamera: {fileID: 54225899}
+  firstPersonCamera: {fileID: 1850406159}
+  miniMapCamera: {fileID: 1857764537}
+  maps:
+  - mapCenter: {fileID: 1940698420}
+    firstPersonPoint: {fileID: 261081773}
+  - mapCenter: {fileID: 1783847205}
+    firstPersonPoint: {fileID: 1913163326}
+  - mapCenter: {fileID: 1559935348}
+    firstPersonPoint: {fileID: 1309399973}
+  - mapCenter: {fileID: 528512339}
+    firstPersonPoint: {fileID: 1105563443}
+  - mapCenter: {fileID: 951707296}
+    firstPersonPoint: {fileID: 1069839178}
+  - mapCenter: {fileID: 1723466925}
+    firstPersonPoint: {fileID: 224799532}
+  - mapCenter: {fileID: 29908536}
+    firstPersonPoint: {fileID: 1128895752}
+  - mapCenter: {fileID: 1137482305}
+    firstPersonPoint: {fileID: 775560360}
+  - mapCenter: {fileID: 1653054280}
+    firstPersonPoint: {fileID: 1964568840}
+  - mapCenter: {fileID: 313436014}
+    firstPersonPoint: {fileID: 610092947}
+  - mapCenter: {fileID: 1460841093}
+    firstPersonPoint: {fileID: 617167606}
+  - mapCenter: {fileID: 1045686065}
+    firstPersonPoint: {fileID: 300499466}
+  - mapCenter: {fileID: 1566947209}
+    firstPersonPoint: {fileID: 1587672745}
+  - mapCenter: {fileID: 869189350}
+    firstPersonPoint: {fileID: 1203303828}
+  - mapCenter: {fileID: 699929101}
+    firstPersonPoint: {fileID: 1441533759}
+  - mapCenter: {fileID: 1227181579}
+    firstPersonPoint: {fileID: 1694847054}
+  miniMapDisplay: {fileID: 1755198409}
+  miniMapTexture: {fileID: 8400000, guid: 823c319d0300f0045a34a6f68b7e07ce, type: 2}
+  topViewHeight: 30
+  topViewSize: 28
+  miniMapHeight: 30
+  miniMapSize: 28
+  selectedMap: 0
+  viewMode: 0
+  showMiniMap: 1
 --- !u!1 &1314366931
 GameObject:
   m_ObjectHideFlags: 0
@@ -293755,6 +294737,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -297548,6 +298531,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -302802,6 +303786,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -308754,6 +309739,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -308878,6 +309864,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -310408,6 +311395,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -313357,6 +314345,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -316446,6 +317435,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441086735}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1441533758
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1441533759}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1441533759
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441533758}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1854994490}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1441716421
 GameObject:
   m_ObjectHideFlags: 0
@@ -317858,6 +318878,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -321990,6 +323011,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 426326098}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1460841092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1460841093}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1460841093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460841092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 647632549}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1460959564
 GameObject:
   m_ObjectHideFlags: 0
@@ -322848,6 +323900,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -323696,6 +324749,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -326445,6 +327499,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -329979,6 +331034,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -332661,6 +333717,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -336465,6 +337522,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -339496,6 +340554,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -340754,6 +341813,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -342920,6 +343980,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1559612114}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1559935347
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1559935348}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1559935348
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1559935347}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 31213715}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1560440710
 GameObject:
   m_ObjectHideFlags: 0
@@ -343201,23 +344292,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1841312978}
   randomBoxesRoot: {fileID: 749309961}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &1561815229
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343254,6 +344330,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &1561815230
 Transform:
   m_ObjectHideFlags: 0
@@ -343277,6 +344355,7 @@ Transform:
   - {fileID: 710498758}
   - {fileID: 1841312978}
   - {fileID: 749309961}
+  - {fileID: 699929101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1562228917 stripped
@@ -343898,6 +344977,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 110083305}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1566947208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1566947209}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1566947209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566947208}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 79011142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1567010377
 GameObject:
@@ -346770,6 +347880,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -348680,6 +349791,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1587529199}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1587672744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1587672745}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1587672745
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587672744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1123662075}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1587833553
 GameObject:
   m_ObjectHideFlags: 0
@@ -352749,6 +353891,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -359274,6 +360417,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -359415,6 +360559,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -361748,6 +362893,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -362978,6 +364124,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -363738,6 +364885,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -364012,6 +365160,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1653046714}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1653054279
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1653054280}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1653054280
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653054279}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 837251780}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1654409403
 GameObject:
   m_ObjectHideFlags: 0
@@ -367627,6 +368806,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 109699856}
+  - {fileID: 617167606}
   m_Father: {fileID: 647632549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1670090918
@@ -368761,6 +369941,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -370992,6 +372173,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -372669,23 +373851,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1821852329}
   randomBoxesRoot: {fileID: 1966657800}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &1688796909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372722,6 +373889,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &1688796910
 Transform:
   m_ObjectHideFlags: 0
@@ -372745,6 +373914,7 @@ Transform:
   - {fileID: 981261774}
   - {fileID: 1821852329}
   - {fileID: 1966657800}
+  - {fileID: 528512339}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1689019706
@@ -372893,6 +374063,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -373587,6 +374758,37 @@ Transform:
   - {fileID: 2098340896}
   m_Father: {fileID: 2094118853}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1694847053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1694847054}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1694847054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694847053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1117639119}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1695412985
 GameObject:
   m_ObjectHideFlags: 0
@@ -373637,6 +374839,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -374182,6 +375385,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -376871,6 +378075,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -379236,6 +380441,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -379294,6 +380500,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1723466924
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1723466925}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1723466925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1723466924}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 199580974}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1723882152
 GameObject:
   m_ObjectHideFlags: 0
@@ -383228,6 +384465,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1957282854}
+  - {fileID: 1964568840}
   m_Father: {fileID: 837251780}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1740236141
@@ -383717,6 +384955,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -387280,6 +388519,78 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754934985}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1755198407
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1755198408}
+  - component: {fileID: 1755198410}
+  - component: {fileID: 1755198409}
+  m_Layer: 5
+  m_Name: MiniMapDisplay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1755198408
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755198407}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 779589178}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -150, y: -150}
+  m_SizeDelta: {x: 200, y: 200}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1755198409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755198407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 8400000, guid: 823c319d0300f0045a34a6f68b7e07ce, type: 2}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &1755198410
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755198407}
+  m_CullTransparentMesh: 1
 --- !u!1 &1756075407
 GameObject:
   m_ObjectHideFlags: 0
@@ -388591,6 +389902,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -390344,6 +391656,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -393326,23 +394639,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1487118521}
   randomBoxesRoot: {fileID: 360218673}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!114 &1777497798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -393379,6 +394677,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!4 &1777497799
 Transform:
   m_ObjectHideFlags: 0
@@ -393402,6 +394702,7 @@ Transform:
   - {fileID: 1590847166}
   - {fileID: 1487118521}
   - {fileID: 360218673}
+  - {fileID: 313436014}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1777800090
@@ -395516,6 +396817,37 @@ Transform:
   - {fileID: 1285013967}
   m_Father: {fileID: 1562505482}
   m_LocalEulerAnglesHint: {x: 35.75, y: -0.119, z: -179.22}
+--- !u!1 &1783847204
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1783847205}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1783847205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783847204}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 249811986}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1784733471
 GameObject:
   m_ObjectHideFlags: 0
@@ -395679,6 +397011,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -397209,6 +398542,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -398408,6 +399742,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -400745,6 +402080,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -406919,6 +408255,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -410371,6 +411708,222 @@ Transform:
   - {fileID: 487985792}
   m_Father: {fileID: 852955154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1850406158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850406162}
+  - component: {fileID: 1850406159}
+  - component: {fileID: 1850406161}
+  - component: {fileID: 1850406160}
+  m_Layer: 0
+  m_Name: FirstPersonCamera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &1850406159
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850406158}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!114 &1850406160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850406158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+--- !u!81 &1850406161
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850406158}
+  m_Enabled: 1
+--- !u!4 &1850406162
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850406158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1314128423}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1850462793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850462796}
+  - component: {fileID: 1850462795}
+  - component: {fileID: 1850462794}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1850462794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850462793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
+--- !u!114 &1850462795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850462793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &1850462796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850462793}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1851038264
 GameObject:
   m_ObjectHideFlags: 0
@@ -410755,6 +412308,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -411378,6 +412932,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1609367981}
+  - {fileID: 1441533759}
   m_Father: {fileID: 1561815230}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1855642136
@@ -411933,7 +413488,7 @@ Camera:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1857764536}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
@@ -413744,6 +415299,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -417603,6 +419159,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -417927,6 +419484,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -424961,6 +426519,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1912300236}
   m_Mesh: {fileID: -2684548993427604469, guid: a54bb0fbf93b09440a77975415674e2a, type: 3}
+--- !u!1 &1913163325
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1913163326}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1913163326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913163325}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1255542996}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1913939471
 GameObject:
   m_ObjectHideFlags: 0
@@ -430853,6 +432442,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1752032786}
+  - {fileID: 1309399973}
   m_Father: {fileID: 31213715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1935158923
@@ -431758,6 +433348,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1940342353}
   m_Mesh: {fileID: -8333082787728086293, guid: 950917a4ef28cca44a20d771d5324b78, type: 3}
+--- !u!1 &1940698419
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1940698420}
+  m_Layer: 0
+  m_Name: MapCenter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1940698420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940698419}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1975631462}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1941286418
 GameObject:
   m_ObjectHideFlags: 0
@@ -433494,6 +435115,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -436443,6 +438065,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -436624,6 +438247,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8587048437761923911, guid: ac006f1c9321c054e96f86dee52dc183, type: 3}
   m_PrefabInstance: {fileID: 575423396}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1964568839
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1964568840}
+  m_Layer: 0
+  m_Name: FirstPersonPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1964568840
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1964568839}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1739821403}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1964708094
 GameObject:
   m_ObjectHideFlags: 0
@@ -438708,6 +440362,7 @@ Transform:
   - {fileID: 713776478}
   - {fileID: 1975631472}
   - {fileID: 1975631474}
+  - {fileID: 1940698420}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1975631463
@@ -438746,6 +440401,8 @@ MonoBehaviour:
   maxEpisodeSteps: 9000
   enemyPrepDuration: 5
   randomizeSymmetricSpawn: 0
+  spawnHorizontalJitter: 8
+  arenaHalfSize: 25
 --- !u!114 &1975631470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438761,23 +440418,8 @@ MonoBehaviour:
   randomWallsRoot: {fileID: 1975631472}
   randomBoxesRoot: {fileID: 1975631474}
   randomizeWalls: 1
-  wallActiveRatioMin: 0.3
-  wallActiveRatioMax: 0.7
-  enforceWallSymmetry: 0
   randomizeBoxes: 1
-  boxActiveRatioMin: 0.3
-  boxActiveRatioMax: 0.7
-  enforceBoxSymmetry: 0
-  disableBoxesOverlappingWalls: 1
-  validateReachability: 1
-  arenaHalfSize: 25
-  gridCellSize: 1
-  agentClearanceRadius: 0.7
-  maxValidationAttempts: 30
-  symmetryTolerance: 2
-  seedPoolSize: 0
-  episodesPerLayout: 1
-  fixedSeed: -1
+  activeRatio: 0.5
 --- !u!1 &1975631471
 GameObject:
   m_ObjectHideFlags: 0
@@ -439150,6 +440792,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -439336,6 +440979,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -439522,6 +441166,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -439708,6 +441353,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -440271,6 +441917,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -440940,6 +442587,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -441629,6 +443277,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -444946,6 +446595,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -446390,6 +448040,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -447982,6 +449633,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -452942,6 +454594,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -459037,6 +460690,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.3, g: 0.78, b: 0.72, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -464594,6 +466248,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -468325,6 +469980,7 @@ MonoBehaviour:
   unlockDuration: 3
   interactionDistance: 2.5
   startLocked: 1
+  carryClearance: 0.8
   unlockCooldown: 1
   unlockedColor: {r: 0.75, g: 0.58, b: 0.36, a: 1}
   grabbedColor: {r: 0.35, g: 0.85, b: 0.95, a: 1}
@@ -476776,7 +478432,6 @@ MeshFilter:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 895356638}
   - {fileID: 999457791}
   - {fileID: 1975631462}
   - {fileID: 1387770750}
@@ -476795,4 +478450,6 @@ SceneRoots:
   - {fileID: 348739378}
   - {fileID: 1561815230}
   - {fileID: 1243413007}
-  - {fileID: 298848104}
+  - {fileID: 1314128423}
+  - {fileID: 779589178}
+  - {fileID: 1850462796}
