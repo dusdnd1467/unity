@@ -20,6 +20,28 @@ public abstract class MazeAgentBase : Agent
     /// <summary>미니맵 관측에 포함할 고정 탈출문 슬롯 수</summary>
     private const int MinimapDoorSlots = 2;
 
+    /// <summary>이산 액션 브랜치 0: 8방향 이동 + 정지 (0~8, 크기 9)</summary>
+    private const int MoveActionBranch = 0;
+
+    /// <summary>이산 액션 브랜치 1: 상자 상호작용 (0~1, 크기 2)</summary>
+    private const int BoxActionBranch = 1;
+
+    private const float DiagonalScale = 0.70710678f;
+
+    /// <summary>이산 이동 액션(0~8)에 대응하는 수평 단위 방향 벡터 (0=정지, 1~8=북부터 시계 방향 8방향)</summary>
+    private static readonly Vector3[] MoveDirections =
+    {
+        Vector3.zero,                                    // 0: 정지
+        new Vector3(0f, 0f, 1f),                         // 1: 북 (+Z)
+        new Vector3(DiagonalScale, 0f, DiagonalScale),   // 2: 북동 (+X, +Z)
+        new Vector3(1f, 0f, 0f),                         // 3: 동 (+X)
+        new Vector3(DiagonalScale, 0f, -DiagonalScale),  // 4: 남동 (+X, -Z)
+        new Vector3(0f, 0f, -1f),                        // 5: 남 (-Z)
+        new Vector3(-DiagonalScale, 0f, -DiagonalScale), // 6: 남서 (-X, -Z)
+        new Vector3(-1f, 0f, 0f),                        // 7: 서 (-X)
+        new Vector3(-DiagonalScale, 0f, DiagonalScale),  // 8: 북서 (-X, +Z)
+    };
+
     /// <summary>상자 상호작용 액션: 현재 상태 유지</summary>
     private const int BoxActionNone = 0;
 
@@ -182,7 +204,7 @@ public abstract class MazeAgentBase : Agent
     /// <summary>
     /// 신경망 또는 Heuristic으로부터 전달된 액션 버퍼를 수신하여 이동 및 상자 상호작용을 실행합니다.
     /// </summary>
-    /// <param name="actions">수신된 액션 버퍼 (ContinuousActions, DiscreteActions)</param>
+    /// <param name="actions">수신된 액션 버퍼 (DiscreteActions[0]: 8방향 이동+정지, DiscreteActions[1]: 상자 상호작용)</param>
     public override void OnActionReceived(ActionBuffers actions)
     {
         if (!CanAct)
@@ -197,7 +219,7 @@ public abstract class MazeAgentBase : Agent
     }
 
     /// <summary>
-    /// 연속 액션(ContinuousActions: X, Z)을 물리적 속도(linearVelocity)로 변환하여 적용합니다.
+    /// 이산 이동 액션(DiscreteActions[0]: 0=정지, 1~8=북부터 시계 방향 8방향)을 물리적 속도(linearVelocity)로 변환하여 적용합니다.
     /// 상자 잠금 해제 채널링 중에는 제자리 정지합니다.
     /// </summary>
     /// <param name="actions">액션 버퍼</param>
@@ -205,17 +227,20 @@ public abstract class MazeAgentBase : Agent
     {
         if (rb.isKinematic) return;
 
-        var continuous = actions.ContinuousActions;
-        Vector3 moveInput = new Vector3(continuous[0], 0f, continuous[1]);
-        if (moveInput.sqrMagnitude > 1f) moveInput.Normalize();
-        if (moveInput.sqrMagnitude > 0.0001f)
+        var discrete = actions.DiscreteActions;
+        int moveAction = discrete.Length > MoveActionBranch ? discrete[MoveActionBranch] : 0;
+        Vector3 moveDir = (uint)moveAction < (uint)MoveDirections.Length
+            ? MoveDirections[moveAction]
+            : Vector3.zero;
+
+        if (moveDir.sqrMagnitude > 0.0001f)
         {
-            lastMoveDirection = moveInput.normalized;
+            lastMoveDirection = moveDir;
         }
 
         // 상자 잠금 해제 중에는 움직이지 못하도록 속도 0 적용
         float speed = IsChannelingBox() ? 0f : moveSpeed;
-        rb.linearVelocity = new Vector3(moveInput.x * speed, rb.linearVelocity.y, moveInput.z * speed);
+        rb.linearVelocity = new Vector3(moveDir.x * speed, rb.linearVelocity.y, moveDir.z * speed);
     }
 
     private void StopMovement()
@@ -242,7 +267,9 @@ public abstract class MazeAgentBase : Agent
     /// <returns>유효 액션 ID (BoxActionNone 또는 BoxActionToggleGrab)</returns>
     private int ReadPolicyBoxAction(ActionBuffers actions)
     {
-        int raw = actions.DiscreteActions.Length > 0 ? actions.DiscreteActions[0] : BoxActionNone;
+        int raw = actions.DiscreteActions.Length > BoxActionBranch
+            ? actions.DiscreteActions[BoxActionBranch]
+            : BoxActionNone;
 
         int effective = (raw == BoxActionToggleGrab && lastPolicyBoxAction != BoxActionToggleGrab)
             ? BoxActionToggleGrab
@@ -445,41 +472,48 @@ public abstract class MazeAgentBase : Agent
 
     public override void Heuristic(in ActionBuffers actionsOut)
     {
-        Vector2 move = ReadKeyboardMovement();
-        var continuous = actionsOut.ContinuousActions;
-        continuous[0] = move.x;
-        continuous[1] = move.y;
-
         var discrete = actionsOut.DiscreteActions;
-        discrete[0] = latchedTapAction;
+        if (discrete.Length > MoveActionBranch)
+        {
+            discrete[MoveActionBranch] = ReadKeyboardMoveAction();
+        }
+        if (discrete.Length > BoxActionBranch)
+        {
+            discrete[BoxActionBranch] = latchedTapAction;
+        }
         latchedTapAction = BoxActionNone;
     }
 
-    private Vector2 ReadKeyboardMovement()
+    private int ReadKeyboardMoveAction()
     {
         var kb = Keyboard.current;
-        if (kb == null) return Vector2.zero;
+        if (kb == null) return 0;
 
-        float x = 0f;
-        float z = 0f;
+        int x = 0;
+        int z = 0;
 
         if (useWasd)
         {
-            x += Axis(kb.dKey, kb.aKey);
-            z += Axis(kb.wKey, kb.sKey);
+            x += AxisInt(kb.dKey, kb.aKey);
+            z += AxisInt(kb.wKey, kb.sKey);
         }
 
         if (useArrows)
         {
-            x += Axis(kb.rightArrowKey, kb.leftArrowKey);
-            z += Axis(kb.upArrowKey, kb.downArrowKey);
+            x += AxisInt(kb.rightArrowKey, kb.leftArrowKey);
+            z += AxisInt(kb.upArrowKey, kb.downArrowKey);
         }
 
-        return new Vector2(Mathf.Clamp(x, -1f, 1f), Mathf.Clamp(z, -1f, 1f));
+        x = Mathf.Clamp(x, -1, 1);
+        z = Mathf.Clamp(z, -1, 1);
+
+        if (z > 0) return x > 0 ? 2 : (x < 0 ? 8 : 1);
+        if (z < 0) return x > 0 ? 4 : (x < 0 ? 6 : 5);
+        return x > 0 ? 3 : (x < 0 ? 7 : 0);
     }
 
-    private static float Axis(KeyControl positive, KeyControl negative)
+    private static int AxisInt(KeyControl positive, KeyControl negative)
     {
-        return (positive.isPressed ? 1f : 0f) - (negative.isPressed ? 1f : 0f);
+        return (positive.isPressed ? 1 : 0) - (negative.isPressed ? 1 : 0);
     }
 }

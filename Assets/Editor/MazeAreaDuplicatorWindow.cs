@@ -5,7 +5,7 @@ using UnityEditor.SceneManagement;
 
 /// <summary>
 /// 미로 술래잡기(MazeArea) 다중 환경 자동 복제 및 격자 배치 에디터 윈도우:
-/// 1~16개의 환경을 원클릭으로 생성하고, 원본(Original)을 수정한 뒤에도
+/// 1~64개의 환경을 원클릭으로 생성하고, 원본(Original)을 수정한 뒤에도
 /// 언제든지 최신 원본 상태로 모든 복제본을 동일하게 재동기화할 수 있습니다.
 /// 또한 생성된 전체 환경이 화면에 한눈에 들어오도록 카메라 거리와 위치를 자동으로 조절합니다.
 /// </summary>
@@ -50,7 +50,7 @@ public class MazeAreaDuplicatorWindow : EditorWindow
         EditorGUILayout.Space(10);
         EditorGUILayout.LabelField("MazeArea 다중 환경 병렬 복제기", EditorStyles.boldLabel);
         EditorGUILayout.HelpBox(
-            "원본 MazeArea를 원하는 개수(1~16)로 복제하여 격자 형태로 자동 배치합니다.\n" +
+            "원본 MazeArea를 원하는 개수(1~64)로 복제하여 격자 형태로 자동 배치합니다.\n" +
             "복제 시 메인 카메라의 위치와 높이를 자동으로 조절하여 전체 환경을 한눈에 볼 수 있습니다.",
             MessageType.Info
         );
@@ -81,9 +81,9 @@ public class MazeAreaDuplicatorWindow : EditorWindow
 
         EditorGUILayout.Space(10);
 
-        // 2. 환경 개수 선택 (1 ~ 16)
-        EditorGUILayout.LabelField("2. 환경 개수 선택 (1 ~ 16)", EditorStyles.boldLabel);
-        targetCount = EditorGUILayout.IntSlider("목표 개수", targetCount, 1, 16);
+        // 2. 환경 개수 선택 (1 ~ 64)
+        EditorGUILayout.LabelField("2. 환경 개수 선택 (1 ~ 64)", EditorStyles.boldLabel);
+        targetCount = EditorGUILayout.IntSlider("목표 개수", targetCount, 1, 64);
 
         EditorGUILayout.LabelField("⚡ 빠른 선택 (누르면 즉시 생성/동기화):", EditorStyles.miniLabel);
         DrawQuickButtons();
@@ -143,11 +143,11 @@ public class MazeAreaDuplicatorWindow : EditorWindow
     }
 
     /// <summary>
-    /// 자주 사용하는 환경 개수(1, 2, 4, 6, 8, 9, 12, 16)를 원클릭으로 선택하는 빠른 버튼들을 그립니다.
+    /// 자주 사용하는 환경 개수(1, 2, 4, 8, 16, 24, 32, 64)를 원클릭으로 선택하는 빠른 버튼들을 그립니다.
     /// </summary>
     private void DrawQuickButtons()
     {
-        int[] counts = { 1, 2, 4, 6, 8, 9, 12, 16 };
+        int[] counts = { 1, 2, 4, 8, 16, 24, 32, 64 };
         EditorGUILayout.BeginHorizontal();
         for (int i = 0; i < counts.Length; i++)
         {

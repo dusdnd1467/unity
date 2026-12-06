@@ -25,13 +25,13 @@ public class KeyItem : MonoBehaviour
     }
 
     /// <summary>
-    /// 새로운 에피소드 시작 시 열쇠의 위치를 초기 스폰 지점으로 복구하고 다시 활성화합니다.
+    /// 새로운 에피소드 시작 시 열쇠의 위치를 초기 스폰 지점으로 복구하고 활성 상태를 설정합니다.
     /// </summary>
-    public void ResetKey()
+    public void ResetKey(bool active = true)
     {
         initialPose.CaptureOnce(transform);
         initialPose.Restore(transform);
-        gameObject.SetActive(true);
+        gameObject.SetActive(active);
     }
 
     private void OnTriggerEnter(Collider other)

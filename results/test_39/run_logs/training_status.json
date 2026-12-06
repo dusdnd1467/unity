@@ -1,0 +1,339 @@
+{
+    "Player": {
+        "checkpoints": [
+            {
+                "steps": 12499863,
+                "file_path": "results\\test_39\\Player\\Player-12499863.onnx",
+                "reward": -0.32222222222222224,
+                "creation_time": 1796526535.8602672,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-12499863.pt"
+                ]
+            },
+            {
+                "steps": 14999861,
+                "file_path": "results\\test_39\\Player\\Player-14999861.onnx",
+                "reward": -0.38392857142857145,
+                "creation_time": 1796527427.948503,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-14999861.pt"
+                ]
+            },
+            {
+                "steps": 17499826,
+                "file_path": "results\\test_39\\Player\\Player-17499826.onnx",
+                "reward": -0.4246031746031746,
+                "creation_time": 1796528319.5744658,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-17499826.pt"
+                ]
+            },
+            {
+                "steps": 19999806,
+                "file_path": "results\\test_39\\Player\\Player-19999806.onnx",
+                "reward": -0.1388888888888889,
+                "creation_time": 1796529233.7411087,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-19999806.pt"
+                ]
+            },
+            {
+                "steps": 22499982,
+                "file_path": "results\\test_39\\Player\\Player-22499982.onnx",
+                "reward": -0.5892857142857143,
+                "creation_time": 1796530158.655786,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-22499982.pt"
+                ]
+            },
+            {
+                "steps": 24999995,
+                "file_path": "results\\test_39\\Player\\Player-24999995.onnx",
+                "reward": -0.21428571428571427,
+                "creation_time": 1796531086.6391256,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-24999995.pt"
+                ]
+            },
+            {
+                "steps": 27499900,
+                "file_path": "results\\test_39\\Player\\Player-27499900.onnx",
+                "reward": -0.3854166666666667,
+                "creation_time": 1796532015.7837994,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-27499900.pt"
+                ]
+            },
+            {
+                "steps": 29999849,
+                "file_path": "results\\test_39\\Player\\Player-29999849.onnx",
+                "reward": -0.21323529411764705,
+                "creation_time": 1796532940.4015188,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-29999849.pt"
+                ]
+            },
+            {
+                "steps": 32499872,
+                "file_path": "results\\test_39\\Player\\Player-32499872.onnx",
+                "reward": -0.26744186046511625,
+                "creation_time": 1796533869.4444482,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-32499872.pt"
+                ]
+            },
+            {
+                "steps": 34999977,
+                "file_path": "results\\test_39\\Player\\Player-34999977.onnx",
+                "reward": -0.34408602150537637,
+                "creation_time": 1796534791.6559157,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-34999977.pt"
+                ]
+            },
+            {
+                "steps": 37499804,
+                "file_path": "results\\test_39\\Player\\Player-37499804.onnx",
+                "reward": -0.3235294117647059,
+                "creation_time": 1796535832.1764839,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-37499804.pt"
+                ]
+            },
+            {
+                "steps": 39999931,
+                "file_path": "results\\test_39\\Player\\Player-39999931.onnx",
+                "reward": -0.1910828025477707,
+                "creation_time": 1796536770.0819046,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-39999931.pt"
+                ]
+            },
+            {
+                "steps": 42499858,
+                "file_path": "results\\test_39\\Player\\Player-42499858.onnx",
+                "reward": -0.17857142857142858,
+                "creation_time": 1796537674.4039874,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-42499858.pt"
+                ]
+            },
+            {
+                "steps": 44999931,
+                "file_path": "results\\test_39\\Player\\Player-44999931.onnx",
+                "reward": -0.45098039215686275,
+                "creation_time": 1796538574.455585,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-44999931.pt"
+                ]
+            },
+            {
+                "steps": 47499998,
+                "file_path": "results\\test_39\\Player\\Player-47499998.onnx",
+                "reward": -0.3247422680412371,
+                "creation_time": 1796539476.6310039,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-47499998.pt"
+                ]
+            },
+            {
+                "steps": 49999907,
+                "file_path": "results\\test_39\\Player\\Player-49999907.onnx",
+                "reward": -0.3,
+                "creation_time": 1796540382.7437074,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-49999907.pt"
+                ]
+            },
+            {
+                "steps": 50000419,
+                "file_path": "results\\test_39\\Player\\Player-50000419.onnx",
+                "reward": -0.3,
+                "creation_time": 1796540383.032425,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Player\\Player-50000419.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 50000419,
+            "file_path": "results\\test_39\\Player.onnx",
+            "reward": -0.3,
+            "creation_time": 1796540383.032425,
+            "auxillary_file_paths": [
+                "results\\test_39\\Player\\Player-50000419.pt"
+            ]
+        }
+    },
+    "Enemy": {
+        "checkpoints": [
+            {
+                "steps": 12499863,
+                "file_path": "results\\test_39\\Enemy\\Enemy-12499863.onnx",
+                "reward": 0.037037037037037035,
+                "creation_time": 1796526535.9852054,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-12499863.pt"
+                ]
+            },
+            {
+                "steps": 14999861,
+                "file_path": "results\\test_39\\Enemy\\Enemy-14999861.onnx",
+                "reward": 0.25,
+                "creation_time": 1796527428.073419,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-14999861.pt"
+                ]
+            },
+            {
+                "steps": 17499826,
+                "file_path": "results\\test_39\\Enemy\\Enemy-17499826.onnx",
+                "reward": 0.20634920634920634,
+                "creation_time": 1796528319.6933002,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-17499826.pt"
+                ]
+            },
+            {
+                "steps": 19999806,
+                "file_path": "results\\test_39\\Enemy\\Enemy-19999806.onnx",
+                "reward": 0.1111111111111111,
+                "creation_time": 1796529233.8953369,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-19999806.pt"
+                ]
+            },
+            {
+                "steps": 22499982,
+                "file_path": "results\\test_39\\Enemy\\Enemy-22499982.onnx",
+                "reward": 0.21428571428571427,
+                "creation_time": 1796530158.7670624,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-22499982.pt"
+                ]
+            },
+            {
+                "steps": 24999995,
+                "file_path": "results\\test_39\\Enemy\\Enemy-24999995.onnx",
+                "reward": 0.08571428571428572,
+                "creation_time": 1796531086.756139,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-24999995.pt"
+                ]
+            },
+            {
+                "steps": 27499900,
+                "file_path": "results\\test_39\\Enemy\\Enemy-27499900.onnx",
+                "reward": 0.08333333333333333,
+                "creation_time": 1796532015.8979254,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-27499900.pt"
+                ]
+            },
+            {
+                "steps": 29999849,
+                "file_path": "results\\test_39\\Enemy\\Enemy-29999849.onnx",
+                "reward": 0.08823529411764706,
+                "creation_time": 1796532940.5285487,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-29999849.pt"
+                ]
+            },
+            {
+                "steps": 32499872,
+                "file_path": "results\\test_39\\Enemy\\Enemy-32499872.onnx",
+                "reward": 0.11627906976744186,
+                "creation_time": 1796533869.5605314,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-32499872.pt"
+                ]
+            },
+            {
+                "steps": 34999977,
+                "file_path": "results\\test_39\\Enemy\\Enemy-34999977.onnx",
+                "reward": 0.1827956989247312,
+                "creation_time": 1796534791.7836936,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-34999977.pt"
+                ]
+            },
+            {
+                "steps": 37499804,
+                "file_path": "results\\test_39\\Enemy\\Enemy-37499804.onnx",
+                "reward": 0.17647058823529413,
+                "creation_time": 1796535832.2873294,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-37499804.pt"
+                ]
+            },
+            {
+                "steps": 39999931,
+                "file_path": "results\\test_39\\Enemy\\Enemy-39999931.onnx",
+                "reward": 0.08280254777070063,
+                "creation_time": 1796536770.1980636,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-39999931.pt"
+                ]
+            },
+            {
+                "steps": 42499858,
+                "file_path": "results\\test_39\\Enemy\\Enemy-42499858.onnx",
+                "reward": 0.14285714285714285,
+                "creation_time": 1796537674.5342112,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-42499858.pt"
+                ]
+            },
+            {
+                "steps": 44999931,
+                "file_path": "results\\test_39\\Enemy\\Enemy-44999931.onnx",
+                "reward": 0.09803921568627451,
+                "creation_time": 1796538574.5655088,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-44999931.pt"
+                ]
+            },
+            {
+                "steps": 47499998,
+                "file_path": "results\\test_39\\Enemy\\Enemy-47499998.onnx",
+                "reward": -0.21649484536082475,
+                "creation_time": 1796539476.7516735,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-47499998.pt"
+                ]
+            },
+            {
+                "steps": 49999907,
+                "file_path": "results\\test_39\\Enemy\\Enemy-49999907.onnx",
+                "reward": -0.25,
+                "creation_time": 1796540382.9090135,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-49999907.pt"
+                ]
+            },
+            {
+                "steps": 50000419,
+                "file_path": "results\\test_39\\Enemy\\Enemy-50000419.onnx",
+                "reward": -0.25,
+                "creation_time": 1796540383.1468875,
+                "auxillary_file_paths": [
+                    "results\\test_39\\Enemy\\Enemy-50000419.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 50000419,
+            "file_path": "results\\test_39\\Enemy.onnx",
+            "reward": -0.25,
+            "creation_time": 1796540383.1468875,
+            "auxillary_file_paths": [
+                "results\\test_39\\Enemy\\Enemy-50000419.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.2.0.dev0",
+        "torch_version": "2.2.2+cu121"
+    }
+}

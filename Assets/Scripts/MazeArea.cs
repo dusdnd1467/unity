@@ -72,11 +72,11 @@ public class MazeArea : MonoBehaviour
     /// <summary>플레이어 체포 시 적에게 부여되는 승리 보상</summary>
     private const float EnemyCatchReward = 1.0f;
 
-    /// <summary>제한 시간 초과 시 플레이어에게 부여되는 타임아웃 페널티 (열쇠 +0.5 획득 상태였다면 총합 0)</summary>
-    private const float PlayerTimeoutPenalty = -0.5f;
+    /// <summary>제한 시간 초과 시 플레이어에게 부여되는 타임아웃 페널티 (열쇠 +0.5 획득 상태였다면 총합 -0.5)</summary>
+    private const float PlayerTimeoutPenalty = -1.0f;
 
     /// <summary>제한 시간 초과 시 적에게 부여되는 타임아웃 페널티</summary>
-    private const float EnemyTimeoutReward = -0.5f;
+    private const float EnemyTimeoutReward = -1.0f;
 
     private const string WallLayerName = "Wall";
     private static int? cachedWallLayerMask;
@@ -184,7 +184,7 @@ public class MazeArea : MonoBehaviour
     public int maxEpisodeSteps = 6000;
 
     [Tooltip("에피소드 시작 후 적(술래)이 스폰 위치에서 대기하는 준비 시간 (초, 0 이하이면 비활성화)")]
-    public float enemyPrepDuration = 5.0f;
+    public float enemyPrepDuration = 0f;
 
     [Header("스폰 설정")]
     [Tooltip("에피소드 시작 시 50% 확률로 플레이어와 적의 초기 스폰 위치를 서로 맞바꿉니다")]
@@ -192,6 +192,10 @@ public class MazeArea : MonoBehaviour
 
     [Tooltip("에피소드 시작 시 플레이어와 적의 초기 스폰 좌우(X) 무작위 분산 반경 (m, 0 이하이면 비활성화)")]
     public float spawnHorizontalJitter = 8.0f;
+
+    [Header("열쇠 스폰 설정")]
+    [Tooltip("에피소드마다 전체 열쇠 후보 중 무작위로 활성화할 개수 (0 이하이거나 전체 열쇠 수 이상이면 전부 활성화)")]
+    public int activeKeyCount = 2;
 
     [Header("맵 크기 설정")]
     [Tooltip("미로 내부 절반 크기 (m, 50x50m 맵이면 25 — 미니맵 위치 정규화 기준)")]
@@ -207,6 +211,7 @@ public class MazeArea : MonoBehaviour
     private int fixedFrameCount;
     private int lastEpisodeEndFrame = -1;
     private bool suppressAreaReset;
+    private readonly List<KeyItem> validKeyBuffer = new List<KeyItem>();
 
     private PlayerAgent ActivePlayer => player != null && player.isActiveAndEnabled ? player : null;
     private EnemyAgent ActiveEnemy => enemy != null && enemy.isActiveAndEnabled ? enemy : null;
@@ -532,13 +537,41 @@ public class MazeArea : MonoBehaviour
     }
 
     /// <summary>
-    /// 씬 내의 모든 열쇠를 초기 스폰 위치로 복구하고 다시 활성화합니다.
+    /// 씬 내 열쇠를 초기 스폰 위치로 복구하며, activeKeyCount가 전체 열쇠 수보다 작으면
+    /// 매 에피소드 정확히 activeKeyCount개만 무작위로 활성화합니다.
     /// </summary>
     public void ResetKeys()
     {
+        validKeyBuffer.Clear();
         for (int i = 0; i < keys.Count; i++)
         {
-            if (keys[i] != null) keys[i].ResetKey();
+            if (keys[i] != null) validKeyBuffer.Add(keys[i]);
+        }
+
+        int total = validKeyBuffer.Count;
+        if (total == 0) return;
+
+        bool useRandomSubset = activeKeyCount > 0 && activeKeyCount < total;
+        if (!useRandomSubset)
+        {
+            for (int i = 0; i < total; i++)
+            {
+                validKeyBuffer[i].ResetKey(true);
+            }
+            return;
+        }
+
+        for (int i = total - 1; i > 0; i--)
+        {
+            int swapIndex = Random.Range(0, i + 1);
+            KeyItem tmp = validKeyBuffer[i];
+            validKeyBuffer[i] = validKeyBuffer[swapIndex];
+            validKeyBuffer[swapIndex] = tmp;
+        }
+
+        for (int i = 0; i < total; i++)
+        {
+            validKeyBuffer[i].ResetKey(i < activeKeyCount);
         }
     }
 
